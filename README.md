@@ -8,8 +8,10 @@ Lecture notes on silicon quantum dots, semiconductor spin qubits, and electron s
 | 8. A Quantum Dot Moving Through Disorder | [Chapter 8](chapters/08/chapter08.ko.md) | Planned | v6 |
 | 9. Valley Dynamics During Shuttling | [Chapter 9](chapters/09/chapter09.ko.md) | Planned | v6 |
 | 10. Avoided Crossings and Landau–Zener Dynamics | [Chapter 10](chapters/10/chapter10.ko.md) | Planned | v5 |
+| 11. The Origin of Spin–Valley Coupling | [Chapter 11](chapters/11/chapter11.ko.md) | Planned | v4 |
+| 12. Spin–Valley Avoided Crossings Along a Shuttle Path | [Chapter 12](chapters/12/chapter12.ko.md) | Planned | v3 |
 
-Chapter 11 is next in the planned sequence. Repository documentation is in English. Korean and English manuscripts will use separate language suffixes in the same chapter directory.
+Download the Korean PDFs for Chapters 7–12 from [GitHub Releases](https://github.com/youinuk/si-spin-qubit-notes/releases/latest). Chapter 13 is next in the planned sequence. Repository documentation is in English. Korean and English manuscripts will use separate language suffixes in the same chapter directory.
 
 ## Repository layout
 
@@ -24,7 +26,7 @@ An English manuscript will use a name such as chapter07.en.md alongside chapter0
 Install Pandoc, XeLaTeX, Noto Sans CJK KR, and Latin Modern Math, then run from the repository root.
 
 ~~~sh
-bash scripts/build-pdf.sh 09 10
+bash scripts/build-pdf.sh 11 12
 bash scripts/build-pdf.sh
 ~~~
 
