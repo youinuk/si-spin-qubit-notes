@@ -1,6 +1,6 @@
 # Table of Contents
 
-Chapters 7 and 8 are finalized in Korean. The remaining entries describe the planned sequence. Chapter 9 is next.
+Chapters 7–10 are available in Korean. The remaining entries describe the planned sequence.
 
 ## Part I — Silicon Quantum Dots and Spin Control
 
@@ -19,15 +19,15 @@ Chapters 7 and 8 are finalized in Korean. The remaining entries describe the pla
 |---|---|---|
 | 7 | [Two Valleys and Interface Coupling](chapters/07/chapter07.ko.md) | Bulk silicon valleys, confinement, envelopes and Bloch factors, fixed and instantaneous bases, single-layer steps, valley splitting and coupling phase |
 | 8 | [A Quantum Dot Moving Through Disorder](chapters/08/chapter08.ko.md) | Alloy disorder, envelope averaging, spatial correlations, complex coupling trajectories, equal gaps with different phases, and the valley Bloch sphere |
-| 9 | Valley Dynamics During Shuttling | The time-dependent Schrödinger equation, the moving-basis term, adiabatic following, and the two paths in Figure 8.4 |
-| 10 | Avoided Crossings and Landau–Zener Dynamics | Diabatic and adiabatic states, minimum gap and sweep rate, limits of the single-passage formula, and valley versus spin–valley crossings |
+| 9 | [Valley Dynamics During Shuttling](chapters/09/chapter09.ko.md) | The time-dependent Schrödinger equation, the moving-basis term, adiabatic following, and the two paths in Figure 8.4 |
+| 10 | [Avoided Crossings and Landau–Zener Dynamics](chapters/10/chapter10.ko.md) | Diabatic and adiabatic states, minimum gap and sweep rate, limits of the single-passage formula, and valley versus spin–valley crossings |
 
 ## Part III — Spin–Valley Mixing and Shuttling
 
 | Chapter | Title | Topics |
 |---|---|---|
 | 11 | The Origin of Spin–Valley Coupling | The four product states, projection to a low-energy subspace, interface-induced dipole matrix elements, intrinsic and synthetic spin–orbit coupling, and relaxation |
-| 12 | Spin–Valley Avoided Crossings Along a Shuttle Path | Locating resonances, paired crossings around a valley-splitting minimum, the coupling gap, and coherent single and double passages |
+| 12 | Spin–Valley Avoided Crossings Along a Shuttle Path | Resonant two-level reduction of the four-state Hamiltonian, spin–valley mixing and flip-flops, spin-relaxation hot spots, and coherent single and double passages along a shuttle path |
 | 13 | Observables in Shuttling Experiments | Initialization and readout, valley excitation, spin flips, coherence and relaxation, electrical noise, and interpretation of splitting maps |
 | 14 | A Four-Level Model and Forward Simulation | Time-dependent Hamiltonians, state propagation, observables, time-step convergence, basis checks, and noise sampling |
 
