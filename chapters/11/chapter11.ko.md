@@ -236,8 +236,10 @@ $$
 ![**그림 11.4.** 종방향 결합과 횡방향 결합의 결정적 차이($E_Z = 50\,\mu\mathrm{eV}$). (a) 종방향 결합 $\kappa_x\,\sigma_z\otimes\tau_z^{\mathrm{eig}}$ ($\kappa_x = 2\,\mu\mathrm{eV}$)는 두 밸리의 제만 간격을 $E_Z \pm 2\kappa_x$로 바꾸지만 $M = 0$이므로 $E_{\mathrm{VS}} = 50\,\mu\mathrm{eV}$에서 회피 교차가 열리지 않고 그대로 교차한다. (b) 횡방향 결합 $\lambda\,\sigma_x\otimes\tau_x^{\mathrm{eig}}$ ($|M| = 2\,\mu\mathrm{eV}$)는 두 상태를 섞어 공명 갭 $2|M| = 4\,\mu\mathrm{eV}$를 연다.](figures/spinbus-vs-flipflop.png){#fig-spinbus-vs-flipflop}
 
 **예제 11.3 (SpinBus 종방향 항의 4준위 에너지 확인).** $E_Z = 50\,\mu\mathrm{eV}$, $\Delta_x = 20\,\mu\mathrm{eV}$ ($E_{\mathrm{VS}} = 40\,\mu\mathrm{eV}$), $\kappa_x = 0.5\,\mu\mathrm{eV}$일 때 네 고유에너지는 다음과 같다.
+
 - $|\uparrow, e\rangle$: $+25 + 20 + 0.5 = +45.5\,\mu\mathrm{eV}$, $\quad|\downarrow, e\rangle$: $-25 + 20 - 0.5 = -5.5\,\mu\mathrm{eV}$ $\implies$ 들뜬 밸리 제만 간격 $= 51.0\,\mu\mathrm{eV}$.
 - $|\uparrow, g\rangle$: $+25 - 20 - 0.5 = +4.5\,\mu\mathrm{eV}$, $\quad|\downarrow, g\rangle$: $-25 - 20 + 0.5 = -44.5\,\mu\mathrm{eV}$ $\implies$ 바닥 밸리 제만 간격 $= 49.0\,\mu\mathrm{eV}$.
+
 두 밸리의 제만 간격은 $2.0\,\mu\mathrm{eV}$($=4\kappa_x$)만큼 다르지만, $M = 0$이므로 $|\uparrow, g\rangle$와 $|\downarrow, e\rangle$ 사이에 스핀 반전 통로는 전혀 열리지 않는다.
 
 ### 동일 계면 무질서에 의한 상관관계 (독립 가정 주의)
@@ -298,9 +300,9 @@ $$
 | $8.0\,\mu\mathrm{eV}$ | $8.04\,\mu\mathrm{eV}$ | $0.250\%$ | $0.248\%$ | $4030\,\mathrm{ns}$ ($4.0\,\mu\mathrm{s}$) |
 | $2.0\,\mu\mathrm{eV}$ | $2.15\,\mu\mathrm{eV}$ | $4.00\%$ | $3.58\%$ | $280\,\mathrm{ns}$ |
 | $0.4\,\mu\mathrm{eV}$ | $0.89\,\mu\mathrm{eV}$ | $100\%$ (붕괴) | $27.6\%$ | $36.2\,\mathrm{ns}$ |
-| $0.0\,\mu\mathrm{eV}$ (공명) | $0.80\,\mu\mathrm{eV}$ | $\infty$ (붕괴) | $50.0\%$ | $20.0\,\mathrm{ns}$ (200배 단축!) |
+| $0.0\,\mu\mathrm{eV}$ (공명) | $0.80\,\mu\mathrm{eV}$ | $\infty$ (붕괴) | $50.0\%$ | $20.0\,\mathrm{ns}$ |
 
-이 모형의 특성 시간은 디튜닝 $8.0\,\mu\mathrm{eV}$에서 약 $4\,\mu\mathrm{s}$, 공명에서 $20\,\mathrm{ns}$다. $T_1$이 지난 시점의 초기 상태 점유율은 약 $37\%$다.
+이 모형의 특성 시간은 디튜닝 $8.0\,\mu\mathrm{eV}$에서 약 $4\,\mu\mathrm{s}$, 공명에서 $20\,\mathrm{ns}$로 약 200배 짧아진다. $T_1$이 지난 시점의 초기 상태 점유율은 약 $37\%$다.
 
 12장에서는 지금까지 정지한 양자점에서 구한 이 공명 블록 $H_{\mathrm{res}}$와 결합 $M$을 **실공간을 이동하는 컨베이어 양자점**에 적용해, 저간격 포켓 양옆에 생기는 두 번의 공명 통과와 그 사이의 위상 간섭을 정량적으로 계산한다.
 
@@ -340,7 +342,7 @@ $$
 
 **문제 5 (약한 혼합과 공명 핫스폿의 이완률 비율).** $|M| = 0.40\,\mu\mathrm{eV}$인 정지 양자점에서 디튜닝이 $\delta_{\mathrm{eff}} = 8.0\,\mu\mathrm{eV}$일 때와 공명 $\delta_{\mathrm{eff}} = 0$일 때를 비교한다.
 (a) $\delta_{\mathrm{eff}} = 8.0\,\mu\mathrm{eV}$에서 $|\uparrow, g\rangle$에 가까운 고유상태 속 $|\downarrow, e\rangle$ 점유율을 1차 섭동론과 정확한 2준위 공식으로 각각 구하라.
-(b) 환경 상태 밀도가 두 지점에서 거의 같다고 가정할 때, 공명 핫스폿에서의 스핀 이완률 $\Gamma_1(\delta_{\mathrm{eff}}=0)$은 $\delta_{\mathrm{eff}} = 8.0\,\mu\mathrm{eV}$일 때의 약 몇 배인가?
+(b) 단일 밸리 이완 채널이 지배하고 두 방출 주파수에서 환경 스펙트럼이 거의 같다고 가정할 때, 공명 핫스폿에서의 스핀 이완률 $\Gamma_1(\delta_{\mathrm{eff}}=0)$은 $\delta_{\mathrm{eff}} = 8.0\,\mu\mathrm{eV}$일 때의 약 몇 배인가?
 
 **문제 6 (앙상블 $T_1$ 감쇠와 블로흐 구 순수도 변화).** 극저온 정지 양자점에서 순수 들뜬 스핀 상태 $|\uparrow\rangle$($z(0) = +1$)로 출발해 $T_1$ 이완만 겪을 때, 앙상블 평균 블로흐 벡터의 $z$성분은 $z(t) = 2e^{-t/T_1} - 1$이고 밀도 행렬의 순수도는 $\operatorname{Tr}(\rho^2) = \frac{1 + z(t)^2}{2}$다.
 (a) 앙상블이 블로흐 구 정중앙 원점($z = 0$, 최대 혼합 상태)을 통과하는 시각 $t$와 그때의 순수도를 구하라.
