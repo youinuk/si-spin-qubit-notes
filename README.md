@@ -4,10 +4,10 @@ Lecture notes on silicon quantum dots, semiconductor spin qubits, and electron s
 
 | Chapter | Korean manuscript | English manuscript | Source baseline |
 |---|---|---|---|
-| 7. Two Valleys and Interface Coupling | [Chapter 7](chapters/07/chapter07.ko.md) | Planned | v9 |
-| 8. A Quantum Dot Moving Through Disorder | [Chapter 8](chapters/08/chapter08.ko.md) | Planned | v6 |
+| 7. Two Valleys and Interface Coupling | [Chapter 7](chapters/07/chapter07.ko.md) | Planned | v10 |
+| 8. A Quantum Dot Moving Through Disorder | [Chapter 8](chapters/08/chapter08.ko.md) | Planned | v7 |
 | 9. Valley Dynamics During Shuttling | [Chapter 9](chapters/09/chapter09.ko.md) | Planned | v6 |
-| 10. Avoided Crossings and Landau–Zener Dynamics | [Chapter 10](chapters/10/chapter10.ko.md) | Planned | v5 |
+| 10. Avoided Crossings and Landau–Zener Dynamics | [Chapter 10](chapters/10/chapter10.ko.md) | Planned | v6 |
 | 11. The Origin of Spin–Valley Coupling | [Chapter 11](chapters/11/chapter11.ko.md) | Planned | v5 |
 | 12. Spin–Valley Avoided Crossings Along a Shuttle Path | [Chapter 12](chapters/12/chapter12.ko.md) | Planned | v4 |
 
