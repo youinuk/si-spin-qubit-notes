@@ -234,6 +234,13 @@ $$
 ### 계산 연습 문제 풀이
 
 ~~~{=latex}
+\begingroup
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+~~~
+
+~~~{=latex}
 \begin{samepage}
 ~~~
 
@@ -304,6 +311,10 @@ $$
 
 ~~~{=latex}
 \end{samepage}
+~~~
+
+~~~{=latex}
+\endgroup
 ~~~
 
 ### 참고문헌
