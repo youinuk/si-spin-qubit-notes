@@ -6,4 +6,4 @@ Revise the same Markdown file and record the chapter number and purpose in the c
 
 Before merging, build the PDF and inspect equations, tables, figure labels, and captions. Recheck numerical examples and cross-references when the underlying content changes.
 
-For a chapter PDF release, create a tag such as ch09-v1 at the corresponding commit, then attach the PDF to the GitHub release. Use the file history to compare earlier drafts.
+For a PDF release, tag the corresponding commit and attach the reviewed chapter PDFs to the GitHub release. Include the chapter versions in the release notes and keep the README link pointing to the latest release. Use the file history to compare manuscript revisions.
