@@ -28,8 +28,8 @@ Chapters 7–12 are available in Korean. [Download the PDFs](https://github.com/
 |---|---|---|
 | 11 | [The Origin of Spin–Valley Coupling](chapters/11/chapter11.ko.md) | The four product states, projection to a low-energy subspace, interface-induced dipole matrix elements, intrinsic and synthetic spin–orbit coupling, and relaxation |
 | 12 | [Spin–Valley Avoided Crossings Along a Shuttle Path](chapters/12/chapter12.ko.md) | Resonant two-level reduction of the four-state Hamiltonian, spin–valley mixing and flip-flops, spin-relaxation hot spots, and coherent single and double passages along a shuttle path |
-| 13 | Observables in Shuttling Experiments | Initialization and readout, valley excitation, spin flips, coherence and relaxation, electrical noise, and interpretation of splitting maps |
-| 14 | A Four-Level Model and Forward Simulation | Time-dependent Hamiltonians, state propagation, observables, time-step convergence, basis checks, and noise sampling |
+| 13 | [Observables in Shuttling Experiments](chapters/13/chapter13.ko.md) | Initialization and readout, valley excitation, spin flips, coherence and relaxation, electrical noise, and interpretation of splitting maps |
+| 14 | [A Minimal Four-Level Model and Forward Simulation](chapters/14/chapter14.ko.md) | Time-dependent Hamiltonians, state propagation, observables, time-step convergence, basis checks, and noise sampling |
 
 ## Appendices
 

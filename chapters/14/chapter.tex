@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=18mm,bottom=19mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold},ItalicFont={Noto Sans CJK KR},ItalicFeatures={FakeSlant=0.18}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.2pt
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{xcolor}
+\definecolor{heading}{HTML}{153B51}
+\definecolor{accent}{HTML}{086E71}
+\definecolor{ink}{HTML}{202D39}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx,float,needspace}
+\providecommand{\pandocbounded}[1]{#1}
+\usepackage[labelformat=empty,font=small]{caption}
+\floatplacement{figure}{H}
+\setkeys{Gin}{width=.97\linewidth,height=58mm,keepaspectratio}
+\usepackage{titlesec}
+\titleformat{\section}{\color{heading}\normalfont\bfseries\fontsize{22}{31}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\color{heading}\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\color{heading}\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{heading}$if(footer)$$footer$$endif$}
+\fancyfoot[R]{\small\color{heading}\thepage}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={$title$},pdflang={$lang$}}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setcounter{secnumdepth}{-1}
+\linespread{1.08}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\color{ink}
+$body$
+\end{document}

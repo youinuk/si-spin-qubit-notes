@@ -42,7 +42,7 @@ $$
 X_\pm = \pm L\sqrt{\frac{25}{65}} = \pm 50\sqrt{\frac{5}{13}} \simeq \pm 31.01\,\mathrm{nm}.
 $$
 
-포켓의 왼쪽 비탈($X < 0$)과 오른쪽 비탈($X > 0$)이 각각 단조 감소·증가하므로 이 구간에는 정확히 두 개의 공명점 $X_- \simeq -31.0\,\mathrm{nm}$와 $X_+ \simeq +31.0\,\mathrm{nm}$가 생긴다.
+포켓의 왼쪽 비탈($X < 0$)과 오른쪽 비탈($X > 0$)이 각각 단조 감소·증가하므로 이 구간에는 포켓 양옆의 두 측면 교차(flank crossings), 즉 공명점 $X_- \simeq -31.0\,\mathrm{nm}$와 $X_+ \simeq +31.0\,\mathrm{nm}$가 생긴다.
 
 ![**그림 12.1.** 예제 12.1의 교육용 저간격 포켓 모형($L = 50\,\mathrm{nm}$, $E_Z = 30\,\mu\mathrm{eV}$, $|M| = 0.20\,\mu\mathrm{eV}$). (a) $E_{\mathrm{VS}}(X)$가 $E_Z$ 아래로 내려가는 구간(음영)의 양쪽 경계 $X_\pm \simeq \pm 31.0\,\mathrm{nm}$에서 공명이 발생한다. (b) 네 곱상태 중 회색 선은 바깥 두 상태다. 결합을 끄면 가운데 두 상태($A, B$)가 두 공명점에서 교차한다. (c) $X_+ \simeq 31.0\,\mathrm{nm}$ 부근 확대도. 횡방향 결합 $M$이 켜지면 공명점에 최소 간격 $2|M| = 0.40\,\mu\mathrm{eV}$의 회피 교차가 열린다.](figures/resonance-map.png){#fig-resonance-map}
 
@@ -208,8 +208,8 @@ $$
 
 Volmer 등은 Si/SiGe 컨베이어 소자에서 위치별 $E_{\mathrm{VS}}$ 지도와 셔틀링 후 싱글렛–트립렛 스핀 판독 신호를 직접 비교했다. [2]
 
-- **공명 조건:** 외부 자기장 $B = 0.1\,\mathrm{T}$에서 실리콘 전자의 제만 간격은 $E_Z = g\mu_B B \simeq 2 \times 57.88 \times 0.1 \simeq 11.6\,\mu\mathrm{eV}$다. 논문의 그림 3은 이동 거리 약 $230\,\mathrm{nm}$ 부근의 첫 스핀–밸리 공명($E_{\mathrm{VS}} \approx E_Z$) 위치에서 싱글렛–트립렛 신호 성분이 뚜렷하게 약해지는 모습을 보여 준다.
-- **기울기와 결합 추정:** 연구진은 측정된 $E_{\mathrm{VS}}$ 지도에서 공명 지점의 기울기를 $|\partial_X \delta| \approx 3\,\mu\mathrm{eV/nm}$로 읽어 냈고, 속도에 따른 신호 변화를 $|M| \lesssim 300\,\mathrm{neV}$ ($0.30\,\mu\mathrm{eV}$)인 모형으로 해석했다.
+- **공명 조건:** 외부 자기장 $B = 0.1\,\mathrm{T}$에서 실리콘 전자의 제만 간격은 $E_Z = g\mu_B B \simeq 2 \times 57.88 \times 0.1 \simeq 11.6\,\mu\mathrm{eV}$다. 이 자기장의 그림 3(g)에서는 첫 공명(지도상 약 $230\,\mathrm{nm}$)을 지날 때 싱글렛–트립렛 신호 성분이 뚜렷하게 약해진다.
+- **기울기와 모의 계산:** $B=0.3\,\mathrm{T}$의 그림 3(f)를 모의 계산할 때는 지도에서 읽은 공명 부근 기울기 $|\partial_X E_{\mathrm{VS}}|\approx3\,\mu\mathrm{eV/nm}$와 비대각 결합 $\Delta_{\mathrm{sv}}\lesssim300\,\mathrm{neV}$를 사용했다. 여기서 $\Delta_{\mathrm{sv}}$는 이 장의 $|M|$과 같다(13.6절).
 - **그림 12.5의 정량적 의미:** 이 기울기($3\,\mu\mathrm{eV/nm}$)에서 단일 통과 플립플롭 확률 $P_{\mathrm{flip}}$을 $|M| = 100, 200, 300\,\mathrm{neV}$에 대해 계산해 보면, $|M| = 300\,\mathrm{neV}$일 때 $v = 1\,\mathrm{m/s}$에서 $P_{\mathrm{flip}} \simeq 24.9\%$로 매우 크고, 이를 $1\%$ 이하로 억제하려면 $v \gtrsim 28.5\,\mathrm{m/s}$의 빠른 속도가 필요하다. 반면 $|M|$이 3배 작은 $100\,\mathrm{neV}$라면 고정된 목표 확률에서는 LZ 지수의 $|M|^2/v$가 일정하므로 필요한 속도가 정확히 9분의 1로 줄어($v \gtrsim 3.2\,\mathrm{m/s}$) 같은 단일 통과 오류 기준에 이른다. 이 속도는 가정한 결합에서의 계산값이며, 실험에서 직접 측정한 한계 속도와 구별한다.
 
 ![**그림 12.5.** Volmer et al.(2026) 컨베이어 공명 기울기($|\partial_X\delta| \approx 3\,\mu\mathrm{eV/nm}$)에 대한 $|M|$별 단일 통과 플립플롭 확률 $P_{\mathrm{flip}}(v)$ 계산. $|M| = 300\,\mathrm{neV}$(갈색 실선)에서는 $1\%$ 미만 오류를 위해 $v \approx 28.5\,\mathrm{m/s}$가 필요하지만, 결합 크기가 $1/3$인 $100\,\mathrm{neV}$(남색 일점쇄선)에서는 지수의 $|M|^2$ 의존성 덕분에 약 $3.2\,\mathrm{m/s}$만으로 $1\%$ 아래로 내려간다.](figures/volmer-resonance-estimate.png){#fig-volmer-resonance-estimate}

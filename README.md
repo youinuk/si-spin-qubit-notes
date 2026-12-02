@@ -6,12 +6,14 @@ Lecture notes on silicon quantum dots, semiconductor spin qubits, and electron s
 |---|---|---|---|
 | 7. Two Valleys and Interface Coupling | [Chapter 7](chapters/07/chapter07.ko.md) | Planned | v10 |
 | 8. A Quantum Dot Moving Through Disorder | [Chapter 8](chapters/08/chapter08.ko.md) | Planned | v7 |
-| 9. Valley Dynamics During Shuttling | [Chapter 9](chapters/09/chapter09.ko.md) | Planned | v6 |
+| 9. Valley Dynamics During Shuttling | [Chapter 9](chapters/09/chapter09.ko.md) | Planned | v7 |
 | 10. Avoided Crossings and Landau–Zener Dynamics | [Chapter 10](chapters/10/chapter10.ko.md) | Planned | v6 |
-| 11. The Origin of Spin–Valley Coupling | [Chapter 11](chapters/11/chapter11.ko.md) | Planned | v5 |
-| 12. Spin–Valley Avoided Crossings Along a Shuttle Path | [Chapter 12](chapters/12/chapter12.ko.md) | Planned | v4 |
+| 11. The Origin of Spin–Valley Coupling | [Chapter 11](chapters/11/chapter11.ko.md) | Planned | v6 |
+| 12. Spin–Valley Avoided Crossings Along a Shuttle Path | [Chapter 12](chapters/12/chapter12.ko.md) | Planned | v5 |
+| 13. Observables in Shuttling Experiments | [Chapter 13](chapters/13/chapter13.ko.md) | Planned | v4 |
+| 14. A Minimal Four-Level Model and Forward Simulation | [Chapter 14](chapters/14/chapter14.ko.md) | Planned | v4 |
 
-Download the Korean PDFs for Chapters 7–12 from [GitHub Releases](https://github.com/youinuk/si-spin-qubit-notes/releases/latest). Chapter 13 is next in the planned sequence. Repository documentation is in English. Korean and English manuscripts will use separate language suffixes in the same chapter directory.
+Earlier Korean PDF releases are in [GitHub Releases](https://github.com/youinuk/si-spin-qubit-notes/releases). To generate PDFs from the current manuscripts, use the build command below. Repository documentation is in English. Korean and English manuscripts will use separate language suffixes in the same chapter directory.
 
 ## Repository layout
 
