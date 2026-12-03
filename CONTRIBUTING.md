@@ -4,6 +4,6 @@ Use the chapter number as the stable directory name. For example, Chapter 9 belo
 
 Revise the same Markdown file and record the chapter number and purpose in the commit message. For example, use “Chapter 9: clarify the rotating-frame term.” Use a branch for work in progress and merge when the chapter is ready for readers.
 
-Before merging, build the PDF and inspect equations, tables, figure labels, and captions. Recheck numerical examples and cross-references when the underlying content changes.
+Before merging, build the affected chapter PDFs and inspect equations, tables, figure labels, and captions. For a collected edition, run the book build and check its linked table of contents, cross-references, and continuous page numbers. Recheck numerical examples and cross-references when the underlying content changes.
 
-For a PDF release, tag the corresponding commit and attach the reviewed chapter PDFs to the GitHub release. Include the chapter versions in the release notes and keep the README link pointing to the latest release. Use the file history to compare manuscript revisions.
+For a PDF release, tag the corresponding commit and attach the reviewed PDF to the GitHub release. Include the chapter versions in the release notes and keep the README link pointing to the latest release. Use the file history to compare manuscript revisions.
