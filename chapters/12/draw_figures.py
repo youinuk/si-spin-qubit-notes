@@ -162,7 +162,7 @@ ax1.semilogx(vs_broad, p_max, color=teal, lw=1.7, ls="--", label=r"Constructive 
 ax1.semilogx(vs_broad, p_avg, color=brown, lw=2.3, label=r"Phase-averaged $2p(1-p)$")
 ax1.axvline(V_HALF, color=gray, ls=":", lw=1.1)
 ax1.text(0.115, 0.86, r"$v_{1/2} \approx 0.34$ m/s" + "\n" + r"($p = 0.5$)", fontsize=8.1, color=navy, ha="center")
-ax1.set(xlabel=r"Shuttle speed $v$ (m/s)", ylabel=r"Double-pass $P_B$", xlim=(0.06, 6.0), ylim=(-0.03, 1.08))
+ax1.set(xlabel=r"Shuttle speed $v$ (m/s)", ylabel=r"Double-pass $P_B$", xlim=(0.06, 6.0), ylim=(-0.03, 1.25), yticks=np.linspace(0, 1, 6))
 ax1.legend(frameon=False, fontsize=8.0, loc="upper right")
 ax1.set_title("(a) Broad speed envelope (2 crossings)", loc="left", fontsize=9.8, weight="bold")
 
@@ -229,10 +229,12 @@ ax1.scatter([tau_max], [pb_hold[mask1].max()], color=brown, s=42, zorder=5)
 ax1.scatter([tau_min], [pb_hold[mask1].min()], color=teal, s=42, zorder=5)
 for n in range(1, 4):
     ax1.axvline(n * period, color=gray, ls=":", lw=1.0)
-ax1.annotate(rf"$\tau_{{\max}}\approx{tau_max:.3f}$ ns", (tau_max, 1.0), xytext=(0.068, 0.72),
-             arrowprops={"arrowstyle": "->", "color": brown, "lw": 1.1}, fontsize=8.2, color=brown, weight="bold")
-ax1.annotate(rf"$\tau_{{\min}}\approx{tau_min:.3f}$ ns", (tau_min, 0.0), xytext=(0.195, 0.12),
-             arrowprops={"arrowstyle": "->", "color": teal, "lw": 1.1}, fontsize=8.2, color=teal, weight="bold")
+ax1.annotate(rf"$\tau_{{\max}}\approx{tau_max:.3f}$ ns", (tau_max, 1.0), xytext=(0.055, 0.76),
+             arrowprops={"arrowstyle": "->", "color": brown, "lw": 1.1}, fontsize=8.2, color=brown, weight="bold",
+             bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.94))
+ax1.annotate(rf"$\tau_{{\min}}\approx{tau_min:.3f}$ ns", (tau_min, 0.0), xytext=(0.142, 0.23),
+             arrowprops={"arrowstyle": "->", "color": teal, "lw": 1.1}, fontsize=8.2, color=teal, weight="bold",
+             bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.94))
 ax1.set(xlim=(-0.01, hold[-1] + 0.01), ylim=(-0.05, 1.12),
         xlabel=r"Hold time $\tau_h$ at $X = 0$ (ns)", ylabel=r"Final flip-flop $P_B$")
 ax1.set_title(rf"(a) Hold-time fringes ($T_\Phi \simeq {period:.4f}$ ns)", loc="left", fontsize=9.8, weight="bold")

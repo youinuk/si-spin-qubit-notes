@@ -47,7 +47,7 @@ ax1.annotate("", xy=(0.76, 0.34), xytext=(0.59, 0.82),
              arrowprops=dict(arrowstyle="->", color=brown, lw=1.9))
 ax1.text(0.19, 0.65, "1. " + r"$QHP$" + "\n" + r"$H_{\mathrm{grad}}\propto \xi\sigma_x$" + "\n" + r"($s\!\to\!p$, $\uparrow\!\to\!\downarrow$)",
          ha="center", va="center", color=teal, fontsize=8.5)
-ax1.text(0.81, 0.65, "2. " + r"$PHQ$" + "\n" + r"$U_{\mathrm{int}}(x,z)$" + "\n" + r"($p\!\to\!s$, $+z\!\to\!-z$)",
+ax1.text(0.81, 0.65, "2. " + r"$PHQ$" + "\n" + r"$U_{\mathrm{int}}(\xi,z)$" + "\n" + r"($p\!\to\!s$, $+z\!\to\!-z$)",
          ha="center", va="center", color=brown, fontsize=8.5)
 
 # Energy denominator arrow
@@ -62,16 +62,16 @@ ax1.annotate("", xy=(0.74, 0.09), xytext=(0.26, 0.09),
 ax1.text(0.50, -0.05, r"Effective matrix element $\propto \frac{\langle B|U_{\mathrm{int}}|q\rangle\langle q|H_{\mathrm{grad}}|A\rangle}{E - E_q}$",
          ha="center", va="bottom", fontsize=8.7, color=navy)
 
-# Panel (b): (H_grad + U_int)^2 = 4 pathways diagram
+# Panel (b): Four second-order paths, with the resolvent omitted
 ax2.set(xlim=(0, 10), ylim=(0, 6.2))
 ax2.axis("off")
-ax2.set_title(r"(b) All 4 terms of $(H_{\mathrm{grad}} + U_{\mathrm{int}})^2$", loc="left", fontsize=10.2, weight="bold")
+ax2.set_title("(b) Four terms in the second-order projection", loc="left", fontsize=10.2, weight="bold")
 
 rows = [
     (4.65, light_teal, teal, r"Cross term 1: $U_{\mathrm{int}} \leftarrow H_{\mathrm{grad}}$",
-     "Spin flip + valley mix  →  Spin–valley M"),
+     "Spin flip + valley mix  →  Spin–valley $M$"),
     (3.30, light_teal, teal, r"Cross term 2: $H_{\mathrm{grad}} \leftarrow U_{\mathrm{int}}$",
-     "Valley mix + spin flip  →  Spin–valley M"),
+     "Valley mix + spin flip  →  Spin–valley $M$"),
     (1.85, light_gray, gray, r"Square term 3: $H_{\mathrm{grad}} \leftarrow H_{\mathrm{grad}}$",
      r"$\sigma_x^2 = I$: spin returns → diagonal energy shift"),
     (0.50, light_gray, gray, r"Square term 4: $U_{\mathrm{int}} \leftarrow U_{\mathrm{int}}$",
@@ -104,8 +104,8 @@ ax1.axvline(0, color="#c8d3da", lw=0.9)
 ax1.annotate("", (0.35, 1.05), (-0.35, 1.05), arrowprops={"arrowstyle": "<->", "color": navy, "lw": 1.3})
 ax1.text(0.0, 1.11, r"Illustrative density shifts", ha="center", va="bottom", fontsize=9.2, weight="bold", color=navy)
 ax1.set(xlabel=r"Lateral coordinate $\xi / \ell_0$", ylabel="Envelope density (a.u.)",
-        xlim=(-3.0, 3.0), ylim=(0, 1.38), yticks=[])
-ax1.legend(frameon=False, fontsize=8.0, loc="lower center")
+        xlim=(-3.0, 3.0), ylim=(0, 1.65), yticks=[])
+ax1.legend(frameon=False, fontsize=8.0, loc="upper center")
 ax1.set_title("(a) Lateral densities near an interface step", loc="left", fontsize=10, weight="bold")
 
 # Panel (b): Constructive vs destructive interference of M_syn(b_perp) and M_SOC
@@ -125,7 +125,8 @@ ax2.scatter([b_zero], [0.0], color=brown, s=42, zorder=5)
 ax2.annotate(f"Cancellation\n($b_\\perp \\approx {b_zero:.2f}$ mT/nm)",
              (b_zero, 0.0), xytext=(b_zero + 0.14, 34),
              arrowprops={"arrowstyle": "->", "color": brown, "lw": 1.2},
-             fontsize=8.4, color=brown, weight="bold")
+             fontsize=8.4, color=brown, weight="bold",
+             bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.94))
 ax2.set(xlabel=r"Transverse field gradient $b_\perp$ (mT/nm)", ylabel=r"Total coupling $|M|$ (neV)",
         xlim=(0, 1.2), ylim=(-4, 150))
 ax2.legend(frameon=False, fontsize=8.0, loc="upper left")
@@ -221,7 +222,7 @@ ax1.annotate("Exact crossing!\nGap = 0 ($M = 0$)", (50.0, -kx), xytext=(50.0, -1
              fontsize=8.5, color=navy, weight="bold")
 ax1.set(xlabel=r"Valley splitting $E_{\mathrm{VS}}$ ($\mu$eV)", ylabel=r"Middle-block energy ($\mu$eV)",
         xlim=(30, 70), ylim=(-14, 15.5))
-ax1.legend(frameon=False, fontsize=7.9, loc="upper right")
+ax1.legend(frameon=False, fontsize=7.9, loc="upper center")
 ax1.set_title(r"(a) Longitudinal $\kappa_x\,\sigma_z\otimes\tau_z^{\mathrm{eig}}$: no spin flip", loc="left", fontsize=9.6, weight="bold")
 
 # Right: Transverse coupling M * sigma_x * tau_x^eig (|M| = 2 ueV)

@@ -320,12 +320,12 @@ def fig_central_diff_and_phase():
     err64 = np.array(err64)
     err32 = np.array(err32)
 
-    ax1.loglog(hs, err64, "o-", color=TEAL, lw=2.2, ms=5.5, label=r"64-bit (x64=True): $|D_h P - \partial_M P|$")
+    ax1.loglog(hs, err64, "o-", color=TEAL, lw=2.2, ms=5.5, label=r"SciPy complex128: $|D_h P - \partial_M P|$")
     ax1.loglog(hs, err32, "s--", color=GRAY, lw=1.6, ms=4.5, alpha=0.85, label="SciPy complex64 propagation")
     # Auto-anchored O(h^2) guide line from h = 1e-4 (index 7)
     ax1.loglog(hs[7:], err64[7] * (hs[7:] / hs[7]) ** 2, "--", color=RUST, lw=1.8, label=r"$O(h^2)$ truncation guide")
     ax1.set(xlabel=r"Central-difference step $h$ ($\mu$eV)", ylabel=r"Absolute error ($\mu$eV$^{-1}$)",
-            ylim=(3e-11, 150.0))
+            ylim=(3e-11, 2e3))
     ax1.grid(True, which="major", alpha=0.20)
     ax1.legend(frameon=False, fontsize=7.8, loc="upper left")
     ax1.set_title("(a) Finite-difference check & why 64-bit matters", loc="left", fontsize=9.6, weight="bold")
@@ -339,7 +339,7 @@ def fig_central_diff_and_phase():
 
     ax2.axhline(0.0, color="#c8d3da", lw=0.9)
     ax2.plot(dphi, grad_per, color=TEAL, lw=2.4, label=r"Periodic gradient $\partial_{\delta\phi}(1-\cos\delta\phi) = \sin\delta\phi$")
-    ax2.plot(dphi, grad_wrap, color=RUST, ls="--", lw=2.0, label=r"Wrapped gradient $\operatorname{wrap}(\delta\phi)$ (jumps $\pm\pi$)")
+    ax2.plot(dphi, grad_wrap, color=RUST, ls="--", lw=2.0, label=r"Wrapped gradient $\operatorname{wrap}(\delta\phi)$ (jump of magnitude $2\pi$)")
     for bnd in (-np.pi, np.pi):
         ax2.axvline(bnd, color=GRAY, ls=":", lw=1.0)
     ax2.annotate("", (np.pi, -np.pi), (np.pi, np.pi), arrowprops={"arrowstyle": "<->", "color": RUST, "lw": 1.3})

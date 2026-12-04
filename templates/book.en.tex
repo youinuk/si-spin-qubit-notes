@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{xcolor}
+\definecolor{heading}{HTML}{153B51}
+\definecolor{accent}{HTML}{086E71}
+\definecolor{ink}{HTML}{202D39}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx,float,needspace}
+\providecommand{\pandocbounded}[1]{#1}
+\usepackage[labelformat=empty,font=small,skip=5pt]{caption}
+\floatplacement{figure}{H}
+\setkeys{Gin}{width=.97\linewidth,height=58mm,keepaspectratio}
+\usepackage{titlesec}
+\titleformat{\section}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{heading}\normalfont\bfseries\fontsize{25}{34}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{heading}\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{heading}\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{heading}$if(footer)$$footer$$endif$}
+\fancyfoot[R]{\small\color{heading}\thepage}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={$title$},pdflang={$lang$}}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setcounter{secnumdepth}{-1}
+\linespread{1.13}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\hypersetup{bookmarksdepth=2}
+\begin{document}
+\raggedbottom
+\color{ink}
+{\color{heading}\fontsize{28}{38}\selectfont\bfseries
+Silicon Quantum Dot\\Spin Qubit Notes\par}
+\vspace{6pt}
+{\color{accent}\large Valley dynamics and spin--valley shuttling\par}
+\vspace{10pt}
+English edition v3 of Chapters 7--14 and Appendices A--B. References to Chapters 1--6 use the numbering of the full lecture notes.
+
+\tableofcontents
+\clearpage
+$body$
+\end{document}

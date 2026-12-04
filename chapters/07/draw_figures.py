@@ -42,7 +42,8 @@ fig, (a, b) = plt.subplots(1, 2, figsize=(9.2, 3.3), gridspec_kw={'width_ratios'
 a.set_aspect('equal')
 a.set(xlim=(-1.28, 1.28), ylim=(-1.22, 1.26))
 a.axis('off')
-for label, (x, y) in {'x': (0.9, -0.45), 'y': (-0.9, -0.45), 'z': (0, 0.79)}.items():
+# View the right-handed axes from the positive octant.
+for label, (x, y) in {'x': (-0.9, -0.45), 'y': (0.9, -0.45), 'z': (0, 0.79)}.items():
     a.plot([-1.2 * x, 1.2 * x], [-1.2 * y, 1.2 * y], c='#b7c4cc', lw=1)
     for sign in (-1, 1):
         a.scatter(sign * x, sign * y, s=82, c=teal if label == 'z' else gray, zorder=3, edgecolors='white')
@@ -141,7 +142,7 @@ sx.step([-3, 0, 3], [0, 0.35, 0.35], where='post', color=teal, lw=2.2)
 sx.axvline(0, ls='--', color=gray, lw=0.9)
 sx.annotate('', (1.42, 0.35), (1.42, 0), arrowprops={'arrowstyle': '<->', 'color': brown, 'lw': 1.3})
 sx.plot([0, 1.52], [0, 0], ls=':', color=gray, lw=0.8)
-sx.text(1.58, 0.175, r'$h = a_0/4$', va='center', color=brown, fontsize=9.5)
+sx.text(1.58, 0.175, r'$h_{\mathrm{step}} = a_0/4$', va='center', color=brown, fontsize=9.5)
 sx.text(-2.5, 0.68, 'Si well', color=teal, weight='bold', fontsize=10)
 sx.text(-2.5, -0.42, 'SiGe barrier', color=gray, fontsize=10)
 sx.set(xlim=(-3, 3), ylim=(-0.66, 1.04), xlabel=r'$x/s$', ylabel=r'Height $z$', xticks=[-2, 0, 2], yticks=[])
@@ -209,7 +210,7 @@ box2 = FancyBboxPatch((0.2, 0.2), 9.6, 5.8, boxstyle="round,pad=0.15,rounding_si
 ax2.add_patch(box2)
 ax2.text(5.0, 5.50, 'B. Instantaneous eigenbasis  ' + r'$\{|e(X)\rangle,\,|g(X)\rangle\}$',
          ha='center', va='center', weight='bold', fontsize=11, color=brown)
-ax2.text(5.0, 4.78, 'Basis axes rotate at each X to diagonalize ' + r'$H_v(X)$', ha='center', va='center', fontsize=9.3, color=gray)
+ax2.text(5.0, 4.78, r'Basis axes rotate at each $X$ to diagonalize $H_v(X)$', ha='center', va='center', fontsize=9.3, color=gray)
 
 ax2.text(2.65, 3.60, r'$H_v^{\mathrm{diag}}(X) =$', ha='right', va='center', fontsize=11.5, color=navy)
 draw_matrix_2x2(ax2, 4.55, 3.60, [['$+5$', '$0$'], ['$0$', '$-5$']], color=navy, w=2.5, h=1.05, fontsize=11.5)

@@ -210,7 +210,7 @@ def fig_noise_and_decay():
                  fontsize=8.1, color=RUST, weight="bold")
     ax1.set(xlabel="Shuttle time $T$ (ns)", ylabel=r"Spin coherence $C_{xy}(T)$",
             xlim=(0, 25), ylim=(0.05, 1.06))
-    ax1.legend(frameon=False, fontsize=8.0, loc="lower left")
+    ax1.legend(frameon=False, fontsize=7.4, handlelength=1.5, loc="lower left")
     ax1.set_title(r"(a) Quasistatic charge noise ($\partial_X E_Z = 0.20\,\mu\mathrm{eV/nm}$)", loc="left", fontsize=9.6, weight="bold")
 
     # (b) Random valley decay T_1v + Delta f_Z (Ex 13.5: Pe=0.30, df=10 MHz)
@@ -255,7 +255,7 @@ def fig_inference_hierarchy():
         (5.85, LIGHT_RUST, RUST, "3. Model Inference",
          "• Simulated signal\n• Assumed coupling\n  " + r"$\Delta_{\mathrm{sv}}\lesssim 300\;\mathrm{neV}$",
          "Requires assumed\ntheory relation"),
-        (8.70, LIGHT_GRAY, NAVY, "4. Missing information",
+        (8.70, LIGHT_GRAY, NAVY, "4. Missing Information",
          "• Valley phase path\n• Full operator " + r"$H_{\mathrm{sv}}^{\mathrm{proj}}$" + "\n• Cross-device tests",
          "Needs microscopic\nprojection / new data"),
     ]

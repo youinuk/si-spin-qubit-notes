@@ -18,7 +18,7 @@ $$
 \mathcal B_{\mathrm{fixed}} = \bigl(|\uparrow, +z\rangle,\, |\uparrow, -z\rangle,\, |\downarrow, +z\rangle,\, |\downarrow, -z\rangle\bigr).
 $$
 
-스핀의 $\uparrow, \downarrow$는 정해 둔 실험실 축 기준이고, 밸리의 $\pm z$는 실리콘 전도대에서 성장축 `[001]` 의 양방향에 놓인 두 밸리를 뜻한다. 바닥 궤도 한 개만 남긴 최소 네 준위 출발 구조(trial structure)는 다음과 같다.
+스핀의 $\uparrow, \downarrow$는 정해 둔 실험실 축 기준이고, 밸리의 $\pm z$는 실리콘 전도대에서 성장축 `[001]` 의 양방향에 놓인 두 밸리를 뜻한다. 바닥 궤도 한 개만 남긴 최소 네 준위 모형(minimal four-level model)는 다음과 같다.
 
 $$
 H_4(X) = H_s(X) \otimes I_v + I_s \otimes H_v(X) + H_{\mathrm{sv}}^{\mathrm{proj}}(X),
@@ -67,7 +67,7 @@ X_\pm = \pm\sqrt{11}\,\mathrm{nm} \simeq \pm 3.32\,\mathrm{nm}
 \bigl(t_- \simeq 0.202\,\mathrm{ns},\; t_+ \simeq 0.998\,\mathrm{ns}\bigr).
 $$
 
-![**그림 14.1.** (a) 교육용 복소 결합 직선 경로 $\Delta_{\mathrm{int}}(X) = (-X/1\,\mathrm{nm} + 5i)\,\mu\mathrm{eV}$. 갈색 점은 $E_{\mathrm{VS}} = E_Z$가 되는 두 공명 위치다. (b) 실공간 두 교점 사이의 음영은 밸리 간격이 제만 간격보다 작은 구간이다.](figures/path-and-resonances.png){#fig-path-and-resonances}
+![**그림 14.1.** (a) 교육용 복소 결합 직선 경로 $\Delta_{\mathrm{int}}(X) = (-X/(1\,\mathrm{nm}) + 5i)\,\mu\mathrm{eV}$. 갈색 점은 $E_{\mathrm{VS}} = E_Z$가 되는 두 공명 위치다. (b) 실공간 두 교점 사이의 음영은 밸리 간격이 제만 간격보다 작은 구간이다.](figures/path-and-resonances.png){#fig-path-and-resonances}
 
 \Needspace{78mm}
 
@@ -118,6 +118,8 @@ $$
 
 스핀 축은 고정되어 있고 밸리 위상만 $\dot\phi_v = \operatorname{Im}(\Delta_{\mathrm{int}}^*\dot\Delta_{\mathrm{int}})/|\Delta_{\mathrm{int}}|^2$로 변하므로, 이 기저 변환항은 같은 스핀 안에서 $|e\rangle$와 $|g\rangle$를 연결한다. 두 계산을 동일한 기저로 돌려 성분별로 비교한 최대 차이는 적응형 `DOP853` 적분기(`rtol=1e-11, atol=1e-12`)에서 도착 시점에 약 $7.6\times 10^{-12}$다. 도착 상태 두 열의 노름과 내적이 이상적인 값에서 벗어난 정도는 최대 $6.1\times10^{-12}$였다. 이 값들은 두 표현의 구현이 일치하는지 확인하는 수치 기준이다.
 
+\Needspace{130mm}
+
 ### 중점 전진법으로 시간 간격 확인
 
 적응형 ODE 적분과 별도로, 시간 구간 $[0, T]$를 $N$등분해 각 구간 중점 $t_{j+1/2}$에서 행렬을 평가하고 유니터리 행렬 지수 $\exp[-i H_4(t_{j+1/2})\Delta t/\hbar]$를 차례로 곱하는 방식(중점 규칙, midpoint rule)을 구현했다. [6] 중점 행렬이 에르미트이므로 각 단계의 지수 행렬은 유니터리이며, 실제 계산에서도 노름 오차는 부동소수점 반올림 수준이다. **그러나 노름이 1이라고 해서 도착 확률이 정확한 것은 아니므로**, $\Delta t$를 반으로 줄이며 최종 관측량의 수렴을 반드시 따로 확인해야 한다(그림 14.2(b)).
@@ -152,11 +154,11 @@ $$
 | 두 결합 모두 | $0.18825$ | $0.18732$ | $0.18726$ | $0.90687$ | $0.35806$ | $0.92413$ |
 | 두 결합과 위치 잡음 | $0.19075$ | $0.18974$ | $0.18968$ | $0.90546$ | $0.35841$ | $0.92304$ |
 
-계산에서는 도착 곱기저의 진폭을 스핀별 두 행, 밸리별 두 열에 놓는다. 이 $2\times 2$ 배열을 $A$라고 쓰면 스핀 축소 밀도행렬은 $\rho_s=AA^\dagger$다. 같은 밸리 열 안에서 아래 스핀 진폭과 위 스핀 진폭의 복소켤레를 곱한 뒤 두 열의 기여를 더하는 것이 13.2절의 부분 추적이다. 이 행렬에서 $C_{xy}$를 읽고, 각 입력에 대한 목표 상태와의 겹침으로 충실도를 구한다.
+도착 진폭을 스핀별 행과 밸리별 열로 이루어진 $2\times2$ 배열 $A$에 놓는다. 13.2절의 부분 추적으로 $\rho_s=AA^\dagger$를 얻는다. 이 행렬에서 $C_{xy}=2|(\rho_s)_{\downarrow\uparrow}|$를 읽고 목표 상태와의 겹침으로 충실도를 구한다.
 
 1. **분리 극한 ($M = \kappa = 0$):** 스핀과 밸리가 완벽히 분리된다. 밸리 위상 회전 때문에 작은 밸리 여기($P_e = 0.00093$)는 남지만 스핀은 밸리와 얽히지 않고 제만 회전($\theta_Z = E_Z T/\hbar \simeq 21.88\,\mathrm{rad}$)만 수행한다. 따라서 $C_{xy} = 1$이며, 제만 역회전을 적용하면 $F_{\mathrm{cal}} = 1$로 완벽히 복구된다(보정 전 $0.33549$는 단순히 $\cos\theta_Z \simeq -0.9935$인 결정론적 회전 오차다).
 2. **종방향만 켠 대조군 ($M = 0, \kappa = 0.10\,\mu\mathrm{eV}$):** 이 경우 전체 행렬이 $\sigma_z\otimes I_v$와 교환하므로 **스핀 반전이 정확히 $0$ ($P_\downarrow = P_{\downarrow,e} = 0$)**이다. 이 모형에서 두 스핀 분기의 밸리 상태는 거의 겹치므로 $C_{xy}=0.99991$이다. 다만 바닥 밸리의 실제 제만 간격이 $E_Z - 2\kappa = 11.8\,\mu\mathrm{eV}$로 바뀌어 bare $E_Z$ 기준 보정 뒤에 $-2\kappa T/\hbar \simeq -0.365\,\mathrm{rad}$의 위상 오차가 남으므로 $F_{\mathrm{cal}}$이 $0.97823$으로 내려온다. 이 순수 위상 감쇠 채널에서 전달 위상까지 교정하면 평균 충실도는 약 $0.99997$이다. 처음 보정 뒤 남은 오차의 대부분이 공통 위상에서 왔음을 알 수 있다.
-3. **횡방향 결합 $M = 0.30\,\mu\mathrm{eV}$를 켠 경우 (기준 경로):** 두 공명점을 지나며 스핀과 밸리의 점유율이 함께 바뀐다. 양쪽 교차에서 생긴 전이 진폭이 같은 끝 상태에 더해질 수 있으므로, 경로 전체를 적분하면 $P_{\downarrow,e} = 0.18726$, $P_\downarrow = 0.18732$, $P_e = 0.18825$가 된다. $P_e-P_{\downarrow,e}\simeq0.00098$은 도착점의 $|\uparrow,e\rangle$ 점유율이다.
+3. **횡방향 결합 $M = 0.30\,\mu\mathrm{eV}$를 켠 경우 (기준 경로):** 두 교차에서 생긴 진폭은 도착점에서 간섭할 수 있다. 경로를 적분하면 $P_{\downarrow,e} = 0.18726$, $P_\downarrow = 0.18732$, $P_e = 0.18825$가 된다. 반올림 전 값으로 계산한 차이 $P_e-P_{\downarrow,e}\simeq0.00098$은 도착점의 $|\uparrow,e\rangle$ 점유율이다.
 
 ![**그림 14.3.** 14.4절의 네 가지 결합 조건($T = 1.2\,\mathrm{ns}$). (a) 오직 횡방향 결합 $M \neq 0$이 켜질 때만 스핀 반전($P_\downarrow, P_{\downarrow,e}$)이 발생한다. (b) 종방향 결합 $\kappa$는 바닥 밸리의 제만 간격을 $E_Z-2\kappa$로 옮겨, $E_Z$만 보정했을 때의 $F_{\mathrm{cal}}$을 낮춘다.](figures/ablation-comparison.png){#fig-ablation-comparison}
 
@@ -179,10 +181,10 @@ $$
 C_{xy} = 2\bigl|(\bar\rho_s)_{\downarrow\uparrow}\bigr|.
 $$
 
-고정 목표에 대한 상태 충실도 $F=\langle\psi_{\mathrm{tar}}|\rho_s|\psi_{\mathrm{tar}}\rangle$와 고정 스핀 축에서의 $P_\downarrow$는 선형이므로 시행별 값부터 평균해도 된다. 밸리 사영 $P_e$에는 실제 도착 위치에 따라 다른 사영 연산자가 쓰인다. 따라서 각 시행의 실제 도착 기저에서 $P_e$를 구한 뒤 평균한다. 모든 시행에는 공통 제만 역회전 $R_z(-E_ZT/\hbar)$를 적용한다. 시행별 위치를 따로 측정해 조건부로 보정하는 실험이라면 그 정보와 제어 절차까지 모형에 들어가야 한다.
+고정 목표에 대한 상태 충실도 $F=\langle\psi_{\mathrm{tar}}|\rho_s|\psi_{\mathrm{tar}}\rangle$와 고정 스핀 축에서의 $P_\downarrow$는 선형이므로 시행별 값부터 평균해도 된다. 밸리 사영 연산자 $\Pi_e=|e_f\rangle\langle e_f|$는 실제 도착 위치에 따라 달라진다. 각 시행에서 확률 $P_e=\operatorname{Tr}[\rho_f(I_s\otimes\Pi_e)]$를 구한 뒤 평균한다. 모든 시행에는 공통 제만 역회전 $R_z(-E_ZT/\hbar)$를 적용한다. 시행별 위치를 따로 측정해 조건부로 보정하는 실험이라면 그 정보와 제어 절차까지 모형에 들어가야 한다.
 
 - **왜 길이를 먼저 평균하면 틀리는가?** 두 시행의 최종 상태가 절반씩 $|+x\rangle$와 $|-x\rangle$라면 각 시행의 적도 벡터 길이는 둘 다 $1$이므로 길이를 먼저 평균하면 $1$이 나온다. 그러나 어느 시행인지 모를 때 실제 앙상블 밀도행렬은 완전 혼합 상태 $\bar\rho_s = I_s/2$이고 진짜 결맞음은 $C_{xy} = 0$이다. 이 차이는 적분 정밀도를 아무리 높여도 평균 순서를 바로잡지 않으면 사라지지 않는다.
-- **수치 구적법 검증:** 14.4절 표의 위치 잡음 평균은 가우스–에르미트(Gauss–Hermite) 구적법으로 계산했다. 구적점 16개와 24개를 비교했을 때 표의 모든 관측량 차이가 $10^{-13}$ 미만(충분히 수렴)임을 확인했다. 몬테카를로 표본 추출을 쓸 때는 난수 시드 변화와 표본 수 증가에 따른 통계 오차를 별도로 점검한다.
+- **수치 구적법 검증:** 14.4절 표의 위치 잡음 평균은 가우스–에르미트 구적법(Gauss–Hermite quadrature)으로 계산했다. 구적점 16개와 24개를 비교했을 때 표의 모든 관측량 차이가 $10^{-13}$ 미만(충분히 수렴)임을 확인했다. 몬테카를로 표본 추출을 쓸 때는 난수 시드 변화와 표본 수 증가에 따른 통계 오차를 별도로 점검한다.
 
 ![**그림 14.4.** (a) 위치 오차 $\xi_X \in [-1, 1]\,\mathrm{nm}$에 따른 시행별 적도 스핀 벡터(회색 원)와 $\sigma_X = 0.50\,\mathrm{nm}$ 가우스 평균 밀도행렬 $\bar\rho_s$의 벡터(갈색 ×). (b) 위치 잡음 표준편차 $\sigma_X$에 따른 앙상블 $C_{xy}$와 제만 보정 후 $F_{\mathrm{cal}}$.](figures/noise-averaging.png){#fig-noise-averaging}
 
@@ -211,7 +213,7 @@ $$
 |-----------------------------|-------------------------------------|----------------------------------------|
 | **Losert et al. (2024)** *PRX Quantum* [1] | 합금 무질서 $\to$ 공간 상관 복소 $\Delta_{\mathrm{int}}(X)$ 지형 $\to$ 저간격·위상 회전 유발 밸리 여기 | 스핀–밸리 결합의 투영 모형 |
 | **Lima & Burkard (2025)** *PRB* [7] | $E_{\mathrm{VS}}(t)$가 같아도 고유벡터 위상 경로가 다르면 전이 확률이 달라짐 | 고유벡터의 위치 의존성 |
-| **Oda et al. (2026)** *PRL* [3] | 저간격 포켓의 국소 LZ 동역학 기반 속도 제어로 밸리 여기 및 후속 스핀 위상 확산 억제 | 새 소자의 경로, 잡음, 속도 범위 |
+| **Oda et al. (2026)** *PRL* [3] | 저간격 포켓의 국소 LZ 동역학 기반 속도 제어로 밸리 여기 및 후속 스핀 탈위상 억제 | 새 소자의 경로, 잡음, 속도 범위 |
 | **Hosseinkhani & Burkard (2021, 2022)** *PRB* [4, 5] | 계면 단차가 밸리 간 쌍극자를 만들고 합성 SOC·고유 SOC가 간섭해 $T_1$·EDSR 결정 | 기울기 방향과 계면 구조 |
 | **Huang & Hu (2014)** *PRB* [8] | 스핀–밸리 혼합 $+$ 전기적 잡음이 공명에서 자연스럽게 $T_1$ 핫스폿 형성 | 잡음 스펙트럼과 환경 결합 |
 | **Künne et al. (2024)** *Nat. Commun.* [9] | SpinBus 설계에서 복소 밸리 항과 종방향 밸리 의존 스핀 분열($\sigma_z\tau_j$) 도입 | 장치별 자기장과 밸리 의존 제만 응답 |
@@ -223,7 +225,7 @@ $$
 
 ## 이해 확인 (개념 점검) {#sec-concept-check}
 
-1. 14.1절의 최소 네 준위 출발 구조 $H_4(X) = H_s \otimes I_v + I_s \otimes H_v + H_{\mathrm{sv}}^{\mathrm{proj}}$를 채택했다는 사실만으로 "소자의 표준 해밀토니안이 완성되었다"고 말할 수 없는 이유는 무엇인가?
+1. 14.1절의 최소 네 준위 모형 $H_4(X) = H_s \otimes I_v + I_s \otimes H_v + H_{\mathrm{sv}}^{\mathrm{proj}}$를 채택했다는 사실만으로 "소자의 표준 해밀토니안이 완성되었다"고 말할 수 없는 이유는 무엇인가?
 2. 중점 유니터리 전진($\exp[-i H_4(t_{j+1/2})\Delta t/\hbar]$)은 모든 단계에서 상태 노름 $\|\Psi\| = 1$을 정확히 보존한다. 그렇다면 노름 확인만으로 시간 적분 정확도를 보장할 수 있는가?
 3. 14.4절의 결합을 비교한 표에서 종방향 결합만 켠 경우($M = 0, \kappa = 0.10\,\mu\mathrm{eV}$) 스핀 반전은 $0$이고 $C_{xy} = 0.99991$인데도 bare 제만 보정 후 충실도 $F_{\mathrm{cal}}$은 왜 $1.000$이 아니라 $0.978$로 내려가는가?
 4. 위치 잡음이 있는 여러 시행을 평균할 때, 시행별 적도 벡터 길이 $C_{xy}(\xi_X)$를 먼저 구해 평균하면 안 되고 밀도행렬 $\bar\rho_s = \mathbb E[\rho_s]$를 먼저 평균해야 하는 물리적 이유는 무엇인가?
@@ -232,13 +234,13 @@ $$
 
 **문제 1 (가운데 블록의 고유에너지 간격).** 기준 경로($E_Z = 12\,\mu\mathrm{eV}, M = 0.30\,\mu\mathrm{eV}, \kappa = 0.10\,\mu\mathrm{eV}$)의 중앙 $X = 0$ ($E_{\mathrm{VS}} = 10\,\mu\mathrm{eV}$)에서 가운데 두 상태 $A = |\uparrow, g\rangle$와 $B = |\downarrow, e\rangle$의 대각 원소와, 결합 $M$을 포함한 두 준위 고유 간격을 구하라.
 
-**문제 2 (이동 기저 회전항 $\hbar|\dot\phi_v|/2$의 크기와 연결 대상).** 기준 경로($T = 1.2\,\mathrm{ns}$, $\Delta_{\mathrm{int}}(X) = [-X/1\,\mathrm{nm} + 5i]\,\mu\mathrm{eV}$)의 밸리 간격이 가장 작은 지점 $X = 0$에서 위상 회전율 $\dot\phi_v$와 이동 기저의 밸리 비대각 결합 $\hbar|\dot\phi_v|/2$를 구하라. 이 항과 스핀–밸리 행렬원소 $M$은 각각 어떤 상태를 연결하는가?
+**문제 2 (이동 기저 회전항 $\hbar|\dot\phi_v|/2$의 크기와 연결 대상).** 기준 경로($T = 1.2\,\mathrm{ns}$, $\Delta_{\mathrm{int}}(X) = [-X/(1\,\mathrm{nm}) + 5i]\,\mu\mathrm{eV}$)의 밸리 간격이 가장 작은 지점 $X = 0$에서 위상 회전율 $\dot\phi_v$와 이동 기저의 밸리 비대각 결합 $\hbar|\dot\phi_v|/2$를 구하라. 이 항과 스핀–밸리 행렬원소 $M$은 각각 어떤 상태를 연결하는가?
 
 **문제 3 (앙상블 결맞음·충실도와 잘못된 길이 평균의 대비).** 위상 보정 뒤 각 시행의 스핀 상태가 확률 $0.8$로 $|+x\rangle$, 확률 $0.2$로 $|-x\rangle$라고 하자.
 (a) 올바른 밀도행렬 평균 $\bar\rho_s$에서 스핀 결맞음 $C_{xy}$와 목표 $|+x\rangle$에 대한 상태 충실도 $F$를 구하라.
 (b) 시행별 길이를 먼저 평균하는 잘못된 계산을 하면 $C_{xy}$가 얼마로 나오며, (a)의 두 숫자만으로 평균 게이트 충실도 $F_{\mathrm{avg}}$를 정할 수 있는지 설명하라.
 
-**문제 4 (제만 간격 변화에 따른 공명 위치와 공간 기울기).** 14.2절의 복소 결합 경로 $\Delta_{\mathrm{int}}(X) = (-X/1\,\mathrm{nm} + 5i)\,\mu\mathrm{eV}$에서 외부 자기장을 조금 높여 $E_Z = 13\,\mu\mathrm{eV}$로 바꾸었다.
+**문제 4 (제만 간격 변화에 따른 공명 위치와 공간 기울기).** 14.2절의 복소 결합 경로 $\Delta_{\mathrm{int}}(X) = (-X/(1\,\mathrm{nm}) + 5i)\,\mu\mathrm{eV}$에서 외부 자기장을 조금 높여 $E_Z = 13\,\mu\mathrm{eV}$로 바꾸었다.
 (a) 새 공명 위치 $X_\pm$와 그 지점의 공간 기울기 $|\partial_X \delta|$를 구하라(힌트: $x=X/(1\,\mathrm{nm})$를 써서 $E_{\mathrm{VS}}=2\sqrt{x^2+25}\,\mu\mathrm{eV}$를 미분한다).
 (b) 종방향 결합 $\kappa\,\sigma_z\otimes\tau_z^{\mathrm{eig}}$를 $0.10\,\mu\mathrm{eV}$에서 $0.50\,\mu\mathrm{eV}$로 키워도 $X_\pm$가 움직이지 않는 이유를 설명하라.
 
@@ -291,7 +293,7 @@ $$
 
 (a) $x=X/(1\,\mathrm{nm})$로 두면 $2\sqrt{x^2+25}=13$이고, 따라서 $X_\pm=\pm\sqrt{17.25}\,\mathrm{nm}\simeq\pm4.15\,\mathrm{nm}$다. $E_Z$는 일정하므로 $|\partial_X\delta|=|\partial_X E_{\mathrm{VS}}|$다. 이 지점에서 $|\partial_X E_{\mathrm{VS}}|=(4\sqrt{17.25}/13)\,\mu\mathrm{eV/nm}\simeq1.28\,\mu\mathrm{eV/nm}$를 얻는다.
 
-(b) $H_{\mathrm{prod}}$에서 $\kappa$는 $|\uparrow, g\rangle$와 $|\downarrow, e\rangle$ 두 대각 원소에서 똑같이 $-\kappa$만큼 빼므로, 두 원소의 차이 $\delta_{\mathrm{eff}} = (\delta/2 - \kappa) - (-\delta/2 - \kappa) = \delta$에서 $\kappa$가 완벽히 상쇄되어 공명 위치가 변하지 않는다.
+(b) $H_{\mathrm{prod}}$에서 종방향 항은 $|\uparrow, g\rangle$와 $|\downarrow, e\rangle$ 두 상태의 에너지를 똑같이 $-\kappa$만큼 이동시키므로, 두 원소의 차이 $\delta_{\mathrm{eff}} = (\delta/2 - \kappa) - (-\delta/2 - \kappa) = \delta$에서 $\kappa$가 완벽히 상쇄되어 공명 위치가 변하지 않는다.
 
 \Needspace{44mm}
 
@@ -328,7 +330,7 @@ $2\pi$를 세 번 빼고 남은 각도는 $3.028\,\mathrm{rad}$ ($173.5^\circ$)�
 
 1. M. P. Losert et al., *PRX Quantum* **5**, 040322 (2024). 합금 무질서와 복소 밸리 결합 지형. [DOI](https://doi.org/10.1103/PRXQuantum.5.040322)
 2. M. Volmer et al., *Nature Communications* **17**, 5448 (2026). 위치별 밸리 간격과 컨베이어 셔틀링의 스핀 결맞음. [DOI](https://doi.org/10.1038/s41467-026-74382-5)
-3. Y. Oda, M. P. Losert, and J. P. Kestner, *Physical Review Letters* **136**, 020802 (2026). 밸리 여기 및 밸리 유도 스핀 위상 흐트러짐의 억제. [DOI](https://doi.org/10.1103/s624-dvvs)
+3. Y. Oda, M. P. Losert, and J. P. Kestner, *Physical Review Letters* **136**, 020802 (2026). 밸리 여기 및 밸리 유도 스핀 탈위상의 억제. [DOI](https://doi.org/10.1103/s624-dvvs)
 4. A. Hosseinkhani and G. Burkard, *Physical Review B* **104**, 085309 (2021). 계면 단차, 밸리 간 쌍극자와 스핀–밸리 혼합. [DOI](https://doi.org/10.1103/PhysRevB.104.085309)
 5. A. Hosseinkhani and G. Burkard, *Physical Review B* **106**, 075415 (2022). 자기장 기울기 유도 합성 SOC와 고유 SOC 간섭. [DOI](https://doi.org/10.1103/PhysRevB.106.075415)
 6. SciPy 공식 문서. [solve_ivp와 DOP853](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html), [행렬 지수 expm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.expm.html).

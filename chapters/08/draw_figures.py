@@ -32,8 +32,9 @@ density_b = np.exp(-0.5 * (x - 0.65) ** 2)
 ax.fill_between(x, np.minimum(density_a, density_b), color=light_teal, label="Shared envelope weight")
 ax.plot(x, density_a, c=teal, lw=2.0, label="Dot at A")
 ax.plot(x, density_b, c=brown, lw=2.0, label="Dot at B")
-ax.set(xlabel="Lateral position / envelope width", ylabel="Probability density (a.u.)", yticks=[])
-ax.legend(frameon=False, fontsize=8.8)
+ax.set(xlabel="Lateral position / envelope width", ylabel="Probability density (a.u.)",
+       yticks=[], ylim=(-0.03, 1.48))
+ax.legend(loc="upper center", frameon=False, fontsize=8.8)
 ax.set_title("(a) Overlapping electron envelopes", loc="left", fontsize=10.5, weight="bold")
 
 distance = np.linspace(0, 3.4, 200)

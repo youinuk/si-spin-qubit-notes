@@ -31,7 +31,7 @@ $$
 
 처음 양자점을 접할 때 흔히 드는 의문이 있다. *"전자 자체는 원자보다 훨씬 작은 점입자인데, 어떻게 전자 하나의 파동함수가 원자 수십만 개를 덮을 수 있는가?"* 그 답은 **자유 수소 원자 속 전자와 반도체 전도대 양자점 속 전자의 구속 세기 차이**에 있다.
 
-- **무엇이 퍼져 있는가?** 이 예에서 크기를 재는 대상은 전자의 위치 확률분포다. 전자가 검출될 위치를 여러 번 기록하면 $|F(\mathbf r)|^2$로 근사하는 포락선의 분포가 드러난다. 7.2절의 Bloch 인자를 포함하면 원자 척도의 구조도 생긴다.
+- **무엇이 퍼져 있는가?** 이 예에서 크기를 재는 대상은 전자의 위치 확률분포다. 전자가 검출될 위치를 여러 번 기록하면 $|F(\mathbf r)|^2$로 근사하는 포락선의 분포가 드러난다. 7.2절의 블로흐 인자를 포함하면 원자 척도의 구조도 생긴다.
 - **수소 원자.** 바닥 상태의 크기를 나타내는 보어 반지름은 약 $0.053\,\mathrm{nm}$다. 이 길이는 파동함수가 감소하는 척도이며, 확률이 갑자기 0이 되는 경계를 뜻하지 않는다.
 - **Si/SiGe 양자점.** 게이트가 만드는 완만한 퍼텐셜이 전도대 전자를 가둔다. 포물선 우물에서 전자를 더 좁게 가두면 운동에너지가 커지고, 더 넓게 퍼뜨리면 퍼텐셜 에너지가 커진다. 두 효과가 정하는 길이 척도가 $\ell_0=\sqrt{\hbar/(m_t^*\omega)}$다. 예를 들어 궤도 간격 $\hbar\omega$가 $1\text{--}3\,\mathrm{meV}$이면 $\ell_0$는 약 $12\text{--}20\,\mathrm{nm}$다.
 
@@ -70,7 +70,7 @@ $$
 
 ### Losert 무질서 모형의 공간 공분산 식
 
-Losert 등(2024)의 무질서 지배 영역 모형에서는 $\Delta_R$과 $\Delta_I$를 평균 0, 분산 $\sigma_\Delta^2/2$인 서로 독립적인 가우스 확률장(Gaussian random field)으로 두고, 두 위치 차이 $\delta\mathbf R = (\delta x, \delta y)$에 대한 공분산을 다음과 같이 모델링한다. [1, 식 (6)]
+Losert 등(2024)의 무질서 지배 영역(disorder-dominated regime) 모형에서는 $\Delta_R$과 $\Delta_I$를 평균 0, 분산 $\sigma_\Delta^2/2$인 서로 독립적인 가우스 확률장(Gaussian random field)으로 두고, 두 위치 차이 $\delta\mathbf R = (\delta x, \delta y)$에 대한 공분산을 다음과 같이 모델링한다. [1, 식 (6)]
 
 $$
 \operatorname{Cov}\bigl(\Delta_R(\mathbf R), \Delta_R(\mathbf R + \delta\mathbf R)\bigr)
@@ -134,7 +134,7 @@ $X = 10\,\mathrm{nm}$에서 $20\,\mathrm{nm}$로 불과 $10\,\mathrm{nm}$ 직진
 
 **복소평면 궤적이 원점에 가까워져 $E_{\mathrm{VS}}$가 작아진다는 사실 하나만으로 위상이 변하거나 전이(valley leakage)가 반드시 일어나는 것은 아니다.** 청록색 경로처럼 원점까지 거리가 $1\,\mu\mathrm{eV}$($E_{\mathrm{VS}} = 2\,\mu\mathrm{eV}$)까지 줄어들더라도 각도 $\phi_v$가 전혀 변하지 않는 경로와, 갈색 경로처럼 같은 $E_{\mathrm{VS}}$를 겪으면서 위상이 $152^\circ$나 돌아가는 경로는 동역학이 완전히 다르다(이 차이는 9장에서 정량적으로 계산한다). 청록색 경로의 해밀토니안은 모든 위치에서 같은 파울리 행렬에 양의 계수를 곱한 형태다. 따라서 고립된 2준위 모형에서 바닥 상태로 출발하면, 크기가 시간에 따라 변해도 상태에는 위상만 더해진다.
 
-### 무질서 지배 영역에서 작은 $E_{\mathrm{VS}}$ 포켓은 얼마나 자주 나타나는가?
+### 무질서 지배 영역에서 저간격 포켓(low-gap pocket)은 얼마나 자주 나타나는가?
 
 8.2절의 무질서 지배 영역 모형($\Delta_0 \approx 0$)에서는 $\Delta_R$과 $\Delta_I$가 각각 평균 0, 분산 $\sigma_\Delta^2/2$인 독립 가우스 변수다. 평균이 0이고 분산이 같은 독립 가우스 변수 둘의 제곱합의 제곱근은 **레일리 분포(Rayleigh distribution)**를 따르므로, 임의의 한 위치에서 $E_{\mathrm{VS}} = 2\sqrt{\Delta_R^2 + \Delta_I^2}$의 평균값과 특정 기준 $E_c$ 아래로 떨어질 확률은 닫힌 식으로 바로 계산된다. [1]
 
@@ -150,8 +150,8 @@ $$
 
 ## 8.4 모형 지도와 실제 실험에서 확인한 것 {#sec-disorder-experiments}
 
-**사례 1 — 복소평면 궤적과 밸리 들뜸의 연결 (Losert et al., *PRX Quantum* 2024, Fig. 2).**
-Losert 등은 8.2절의 합금 무질서 모형으로 2차원 공간의 $\operatorname{Re}\Delta$, $\operatorname{Im}\Delta$, $E_{\mathrm{VS}}$ 지도를 생성하고, 그 위를 직선으로 이동하는 양자점의 복소평면 궤적과 밸리 들뜸 확률(valley leakage)을 한 그림(Fig. 2(a)–(f))에 대응시켰다. 실공간에서는 반듯하게 직진하더라도 무질서 때문에 복소평면에서는 구불구불한 궤적이 그려지며, 이 궤적이 원점 근처를 스쳐 지나며 각도 $\phi_v$가 빠르게 변하는 구간에서 모의 계산의 밸리 들뜸 확률이 커졌다. [1]
+**사례 1 — 복소평면 궤적과 밸리 여기의 연결 (Losert et al., *PRX Quantum* 2024, Fig. 2).**
+Losert 등은 8.2절의 합금 무질서 모형으로 2차원 공간의 $\operatorname{Re}\Delta$, $\operatorname{Im}\Delta$, $E_{\mathrm{VS}}$ 지도를 생성하고, 그 위를 직선으로 이동하는 양자점의 복소평면 궤적과 밸리 누설 확률(valley leakage)을 한 그림(Fig. 2(a)–(f))에 대응시켰다. 실공간에서는 반듯하게 직진하더라도 무질서 때문에 복소평면에서는 구불구불한 궤적이 그려지며, 이 궤적이 원점 근처를 스쳐 지나며 각도 $\phi_v$가 빠르게 변하는 구간에서 모의 계산의 밸리 여기 확률이 커졌다. [1]
 
 **사례 2 — 실제 컨베이어 소자의 부드러운 $E_{\mathrm{VS}}$ 지형 (Volmer et al., *Nature Communications* 2026).**
 Volmer 등은 $40\,\mathrm{nm}\times 400\,\mathrm{nm}$ 영역에서 위치별 $E_{\mathrm{VS}}$ 지도를 얻었다. 경로를 따라 높은 간격과 낮은 간격이 구간별로 이어졌으며, 논문이 보고한 간격 범위는 약 $1.5\text{--}200\,\mu\mathrm{eV}$다. 작은 간격은 $|\Delta_{\mathrm{int}}|$가 작다는 뜻이다. 두 성분이 각각 어떻게 변하는지, 성분별 공분산이 8.2절의 식을 따르는지 확인하려면 준위 간격 외의 정보도 필요하다. [2]
@@ -175,9 +175,9 @@ $$
 ![**그림 8.5.** 스핀과 밸리 블로흐 구의 양자화 축 비교. (a) $+x$ 방향 실제 자기장 $\mathbf B$ 속의 전자 스핀($g>0$, $xz$ 단면). 들뜬 상태 $|e\rangle$는 $\mathbf B$와 같은 $+x$, 바닥 상태 $|g\rangle$는 반대인 $-x$를 가리킨다. (b) $\Delta = 5i\,\mu\mathrm{eV}$($\phi_v = 90^\circ$)인 밸리의 적도면($xy$ 평면) 위에서 본 모습. $\mathbf h_v = (0, -5, 0)$이 $-y$를 가리키므로 바닥 상태 $|g\rangle$는 정반대인 $+y$를 가리킨다. (c) 예제 8.4의 직선 셔틀링($X = 10 \to 15 \to 20\,\mathrm{nm}$) 동안 $\phi_v$가 $45^\circ \to 90^\circ \to 135^\circ$로 변하면, 바닥 상태 $|g(X)\rangle$의 방향도 적도면 위에서 $135^\circ \to 90^\circ \to 45^\circ$로 $90^\circ$ 회전한다.](figures/spin-valley-axes.png){#fig-spin-valley-axes}
 
 - **$\mathbf h_v$는 실제 자기장인가?** 여기서 $\mathbf h_v$는 양자우물 계면의 전기적 퍼텐셜 $U_{\mathrm{qw}}$가 만든 복소 결합 $\Delta_{\mathrm{int}}$를 파울리 행렬로 묶어 적은 **에너지 단위($\mu\mathrm{eV}$)의 수학적 유효 장(pseudo-magnetic field)**이다.
-- **양자화 축(quantization axis)의 역할:** 실제 스핀에서 자기장 $\mathbf B$의 방향이 스핀 고유상태의 기준 축을 정하듯, 밸리 블로흐 구(북극 $= |+z\rangle$, 남극 $= |-z\rangle$)에서는 이 유효 장 벡터 $\mathbf h_v(X)$의 방향이 바로 그 위치 $X$에서의 **순간 밸리 고유기저 $\{|e(X)\rangle, |g(X)\rangle\}$의 양자화 축**이 된다.
-- **적도면 위의 각도 부호:** $\mathbf h_v$의 $z$성분이 0이므로 $\mathbf h_v(X)$는 항상 밸리 블로흐 구의 **적도면($xy$ 평면)** 위에 놓인다. 또한 $y$성분 앞에 마이너스($-\Delta_I$)가 붙어 있으므로, 복소평면에서 결합 $\Delta_{\mathrm{int}}$의 각도가 $+\phi_v$일 때 블로흐 구 적도면에서 $\mathbf h_v$가 가리키는 방위각은 **$-\phi_v$**다.
-- **왜 스핀과 밸리 모두 바닥 상태 $|g\rangle$가 장의 반대 방향인가?** 스핀의 경우 전자의 전하가 음수($-e$)여서 자기모멘트 $\boldsymbol\mu$와 스핀 $\boldsymbol\sigma$가 반대 방향이고, 그 결과 $H_s = -\boldsymbol\mu \cdot \mathbf B = +\frac{g\mu_B}{2}\mathbf B\cdot\boldsymbol\sigma$처럼 앞에 양수($+$) 부호가 붙는다($g > 0$). 반면 밸리의 경우는 전하의 부호 때문이 아니라, 우리가 애초에 $H_v = +\mathbf h_v \cdot \boldsymbol\tau$처럼 앞의 부호를 $+$로 정의했기 때문이다. 행렬 $+\mathbf h_v \cdot \boldsymbol\tau$의 고유값은 $\mathbf h_v$와 같은 방향 상태가 $+|\mathbf h_v| = +|\Delta_{\mathrm{int}}|$(들뜬 상태 $|e\rangle$), **반대 방향 상태가 $-|\mathbf h_v| = -|\Delta_{\mathrm{int}}|$(바닥 상태 $|g\rangle$)**다.
+- **양자화 축(quantization axis)의 역할:** 실제 스핀에서 자기장 $\mathbf B$의 방향이 스핀 고유상태의 기준 축을 정하듯, 밸리 블로흐 구(북극은 $|+z\rangle$, 남극은 $|-z\rangle$)에서는 이 유효 장 벡터 $\mathbf h_v(X)$의 방향이 바로 그 위치 $X$에서의 **순간 밸리 고유기저 $\{|e(X)\rangle, |g(X)\rangle\}$의 양자화 축**이 된다.
+- **적도면 위의 각도 부호:** $\mathbf h_v$의 $z$성분이 0이므로 $\mathbf h_v(X)$는 항상 밸리 블로흐 구의 **적도면($xy$ 평면)** 위에 놓인다. 또한 $y$ 성분이 $-\Delta_I$이므로, 복소평면에서 결합 $\Delta_{\mathrm{int}}$의 각도가 $+\phi_v$일 때 블로흐 구 적도면에서 $\mathbf h_v$가 가리키는 방위각은 **$-\phi_v$**다.
+- **왜 스핀과 밸리 모두 바닥 상태 $|g\rangle$가 장의 반대 방향인가?** $g>0$인 전자의 자기모멘트 $\boldsymbol\mu=-g\mu_B\boldsymbol\sigma/2$는 스핀과 반대 방향이다. 제만 해밀토니안 $H_s=-\boldsymbol\mu\cdot\mathbf B=\frac{g\mu_B}{2}\mathbf B\cdot\boldsymbol\sigma$에서 바닥 상태의 블로흐 벡터는 $\mathbf B$와 반대 방향을 가리킨다. 밸리에서는 $H_v=\mathbf h_v\cdot\boldsymbol\tau$로 정했으므로 고유값은 $\mathbf h_v$와 같은 방향 상태가 $+|\mathbf h_v| = +|\Delta_{\mathrm{int}}|$(들뜬 상태 $|e\rangle$), **반대 방향 상태가 $-|\mathbf h_v| = -|\Delta_{\mathrm{int}}|$(바닥 상태 $|g\rangle$)**다.
 - **밸리 '방향'의 물리적 뜻:** 밸리 블로흐 구 위에서 화살표가 적도면을 따라 돌아간다는 것은 전자가 실제 3차원 공간에서 팽이처럼 회전한다는 뜻이 아니라, 두 결정 운동량 상태 $|+z\rangle$와 $|-z\rangle$가 중첩될 때 두 성분의 **상대위상**이 바뀐다는 뜻이다. 7.5절의 규약에서는 바닥 상태의 상대위상이 $\pi-\phi_v(X)$다.
 
 양자점이 합금 무질서 위를 움직이면 위치 $X$에 따라 유효 장 $\mathbf h_v(X)$의 길이($|\Delta_{\mathrm{int}}|$)와 방향($-\phi_v$)이 계속 바뀐다. 복소평면 궤적이 그림 8.4의 갈색 경로처럼 원점을 비껴 가면, 순간 바닥 상태 $|g(X)\rangle$의 방향도 빠르게 돌아갈 수 있다. **그렇다면 처음에 바닥 상태에 놓여 있던 실제 전자 상태 $|\psi(t)\rangle$는 언제 이 회전하는 바닥 상태 $|g(X(t))\rangle$를 무사히 따라가고, 언제 따라가지 못해 들뜬 상태 $|e(X(t))\rangle$로 튕겨 나갈까?** 9장에서는 시간 의존 슈뢰딩거 방정식과 회전 좌표계 변환을 통해 이 질문에 정량적으로 답한다.
@@ -255,19 +255,19 @@ $$
 \end{samepage}
 ~~~
 
-```{=latex}
+~~~{=latex}
 \begin{samepage}
-```
+~~~
 
 **문제 2 풀이.**
 
-- **(a)** $0^\circ$ ($\delta\Delta = +15$): $\Delta_{\mathrm{int}} = 35\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} = 70\,\mu\mathrm{eV}$, $\phi_v = 0^\circ$.
-- **(b)** $90^\circ$ ($\delta\Delta = +15i$): $\Delta_{\mathrm{int}} = (20 + 15i)\,\mu\mathrm{eV} \implies |\Delta_{\mathrm{int}}| = \sqrt{400 + 225} = 25\,\mu\mathrm{eV}$, $E_{\mathrm{VS}} = 50\,\mu\mathrm{eV}$, $\phi_v = \arctan(15/20) \simeq 36.9^\circ$.
-- **(c)** $180^\circ$ ($\delta\Delta = -15$): $\Delta_{\mathrm{int}} = 5\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} = 10\,\mu\mathrm{eV}$, $\phi_v = 0^\circ$.
+- **(a)** $0^\circ$ ($\delta\Delta = +15\,\mu\mathrm{eV}$): $\Delta_{\mathrm{int}} = 35\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} = 70\,\mu\mathrm{eV}$, $\phi_v = 0^\circ$.
+- **(b)** $90^\circ$ ($\delta\Delta = +15i\,\mu\mathrm{eV}$): $\Delta_{\mathrm{int}} = (20 + 15i)\,\mu\mathrm{eV} \implies |\Delta_{\mathrm{int}}| = \sqrt{400 + 225}\,\mu\mathrm{eV} = 25\,\mu\mathrm{eV}$, $E_{\mathrm{VS}} = 50\,\mu\mathrm{eV}$, $\phi_v = \arctan(15/20) \simeq 36.9^\circ$.
+- **(c)** $180^\circ$ ($\delta\Delta = -15\,\mu\mathrm{eV}$): $\Delta_{\mathrm{int}} = 5\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} = 10\,\mu\mathrm{eV}$, $\phi_v = 0^\circ$.
 
-```{=latex}
+~~~{=latex}
 \end{samepage}
-```
+~~~
 
 **문제 3 풀이.**
 (a) $\exp\!\left(-\frac{a_x^2}{2a_x^2} - \frac{a_y^2}{2a_y^2}\right) = \exp(-1/2 - 1/2) = e^{-1} \simeq 0.368$배(약 $36.8\%$).
@@ -285,9 +285,9 @@ $P(E_{\mathrm{VS}} < 20) = 1 - \exp\!\left(-\frac{20^2}{4\times 30^2}\right) = 1
 
 (b) 각 위치의 값은 다음과 같다.
 
-- $u = 0$: $\Delta = 5 + 2i$, $E_{\mathrm{VS}} = 2\sqrt{29} \simeq 10.77\,\mu\mathrm{eV}$, $\phi_v = \arctan(2/5) \simeq 21.8^\circ$.
-- $u = 5$: $\Delta = 2i$, $E_{\mathrm{VS}} = 4.00\,\mu\mathrm{eV}$, $\phi_v = 90.0^\circ$.
-- $u = 10$: $\Delta = -5 + 2i$, $E_{\mathrm{VS}} = 10.77\,\mu\mathrm{eV}$, $\phi_v = 180^\circ - 21.8^\circ = 158.2^\circ$.
+- $u = 0$: $\Delta = (5 + 2i)\,\mu\mathrm{eV}$, $E_{\mathrm{VS}} = 2\sqrt{29}\,\mu\mathrm{eV} \simeq 10.77\,\mu\mathrm{eV}$, $\phi_v = \arctan(2/5) \simeq 21.8^\circ$.
+- $u = 5$: $\Delta = 2i\,\mu\mathrm{eV}$, $E_{\mathrm{VS}} = 4.00\,\mu\mathrm{eV}$, $\phi_v = 90.0^\circ$.
+- $u = 10$: $\Delta = (-5 + 2i)\,\mu\mathrm{eV}$, $E_{\mathrm{VS}} = 10.77\,\mu\mathrm{eV}$, $\phi_v = 180^\circ - 21.8^\circ = 158.2^\circ$.
 
 총 위상 회전량은 $\Delta\phi_v = 158.2^\circ - 21.8^\circ = 136.4^\circ$다.
 
@@ -319,8 +319,8 @@ $$
 
 ### 참고문헌
 
-1. Losert et al., *PRX Quantum* **5**, 040322 (2024). §III.B, 식 (6), 그림 2. [DOI](https://doi.org/10.1103/PRXQuantum.5.040322)
-2. Volmer et al., *Nature Communications* **17**, 5448 (2026). 위치별 밸리 준위 간격 지도와 셔틀링 중 스핀 결맞음. [DOI](https://doi.org/10.1038/s41467-026-74382-5)
-3. National Physical Laboratory, *NPL Report CMAM 11*, §3.3. [Si 격자 상수와 단위세포의 원자 수](https://eprintspublications.npl.co.uk/815/1/cmam11.pdf)
-4. Losert et al., *Physical Review B* **108**, 125405 (2023). 합금 무질서와 밸리 준위 간격의 라이스 분포. [DOI](https://doi.org/10.1103/PhysRevB.108.125405)
-5. Volmer et al., *npj Quantum Information* **10**, 61 (2024). 측정한 밸리 준위 간격의 공간 상관. [DOI](https://doi.org/10.1038/s41534-024-00852-7)
+1. M. P. Losert et al., *PRX Quantum* **5**, 040322 (2024). §III.B, 식 (6), 그림 2. [DOI](https://doi.org/10.1103/PRXQuantum.5.040322)
+2. M. Volmer et al., *Nature Communications* **17**, 5448 (2026). 위치별 밸리 준위 간격 지도와 셔틀링 중 스핀 결맞음. [DOI](https://doi.org/10.1038/s41467-026-74382-5)
+3. National Physical Laboratory, *NPL Report CMAM 11*, §3.3. [Si 격자 상수와 단위셀의 원자 수](https://eprintspublications.npl.co.uk/815/1/cmam11.pdf).
+4. M. P. Losert et al., *Physical Review B* **108**, 125405 (2023). 합금 무질서와 밸리 준위 간격의 라이스 분포. [DOI](https://doi.org/10.1103/PhysRevB.108.125405)
+5. M. Volmer et al., *npj Quantum Information* **10**, 61 (2024). 측정한 밸리 준위 간격의 공간 상관. [DOI](https://doi.org/10.1038/s41534-024-00852-7)

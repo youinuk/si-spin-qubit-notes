@@ -15,7 +15,7 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 | $\mathbf r=(x,y,z)$ | 실험실 또는 결정에 고정한 공간 좌표. 예제에서는 $z$를 양자우물 성장축 `[001]`로 둔다. | 7장, 11장 |
 | $X,\ X(t)$ | 양자점 중심의 위치, 또는 경로를 따라 움직이는 중심 좌표. $v=\dot X$는 부호를 포함한 경로 방향 속도다. | 7–14장 |
 | $\xi = x - X$ | 양자점 중심 $X$로부터 전자의 상대 수평 좌표. | 11장 |
-| $\lvert+z\rangle,\lvert-z\rangle$ | 성장축 방향 $\pm k_0$ 부근의 고정 벌크(bare) 밸리 표지. | 7–10장, 14장 |
+| $\lvert+z\rangle,\lvert-z\rangle$ | 성장축 방향 $\pm k_0$ 부근의 고정 bare-valley 기저의 밸리 표지. | 7–10장, 14장 |
 | $\lvert e(X)\rangle,\lvert g(X)\rangle$ | 주어진 $X$에서 밸리 블록을 대각화해 얻는 들뜬·바닥 상태. 열 순서는 $(e,g)$다. | 9장, 11–14장 |
 | $\lvert\uparrow\rangle,\lvert\downarrow\rangle$ | 지정한 양자화 축의 스핀 상태. 공명쌍을 적을 때 $\uparrow$를 높은 에너지 쪽($+E_Z/2$)으로 둔다. | 11–14장 |
 | $\mathcal P,\ \mathcal Q$ | 저에너지 4준위 투영 부분공간($\dim\mathcal P=4$)과 그 직교 여공간. 각각의 사영 연산자는 $P,Q$이고 $P+Q=I$다. | 11장 |
@@ -54,7 +54,7 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 | $\kappa$ | 11.5절·14장의 $\sigma_z\otimes\tau_z^{\mathrm{eig}}$ 계수. 같은 밸리 안의 제만 간격에 $\pm2\kappa$를 더한다($A,B$는 둘 다 $-\kappa$ 이동). |
 | $J,\ Jv,\ w^\mathsf T J,\ \mathcal L(A,D)$ | 부록 A의 야코비안, 정방향 JVP, 역방향 VJP, 그리고 행렬 지수의 프레셰 도함수 $\int_0^1 e^{(1-s)A}De^{sA}\,ds$. |
 
-고정 밸리 기저에서 $H_v=\operatorname{Re}\Delta_{\mathrm{int}}\,\tau_x-\operatorname{Im}\Delta_{\mathrm{int}}\,\tau_y$다. $\tau_y$의 윗줄 오른쪽 원소가 $-i$이므로 허수부 앞의 마이너스가 $\Delta_{\mathrm{int}}$를 복원한다. 이 기저에서는 $\tau_z$가 $+z$와 $-z$를 구별한다. 순간 기저에서는 $\tau_z^{\mathrm{eig}}=\lvert e\rangle\langle e\rvert-\lvert g\rangle\langle g\rvert$가 들뜬 상태와 바닥 상태를 구별하며, 두 연산자는 같은 기저에서 일반적으로 서로 다른 행렬이다.
+고정 bare-valley 기저에서 $H_v=\operatorname{Re}\Delta_{\mathrm{int}}\,\tau_x-\operatorname{Im}\Delta_{\mathrm{int}}\,\tau_y$다. $\tau_y$의 윗줄 오른쪽 원소가 $-i$이므로 허수부 앞의 마이너스가 $\Delta_{\mathrm{int}}$를 복원한다. 이 기저에서는 $\tau_z$가 $+z$와 $-z$를 구별한다. 순간 기저에서는 $\tau_z^{\mathrm{eig}}=\lvert e\rangle\langle e\rvert-\lvert g\rangle\langle g\rvert$가 들뜬 상태와 바닥 상태를 구별하며, 두 연산자는 같은 기저에서 일반적으로 서로 다른 행렬이다.
 
 **공명 블록과 위상 변환.** 공통 대각 에너지를 뺀 공명 블록과 고유에너지 차이는 다음과 같다.
 
@@ -82,8 +82,6 @@ $$
 | `eigh` 고유벡터 순서 | 열 순서 $(e,g)$ (내림차순) | NumPy/SciPy `eigh`는 오름차순 $(g,e)$ | 마지막 열(`U[:, -1]`)이 $\lvert e\rangle$임을 확인 |
 | 4준위 텐서곱 순서 | 스핀 바깥 $\otimes$ 밸리 안쪽 | 밸리 바깥 $\otimes$ 스핀 안쪽, 또는 에너지 오름차순 | 인덱스 순열 $(0,2,1,3)$ 적용 및 상태와 모든 연산자에 같은 순열 적용 |
 
-\clearpage
-
 ## B.3 단위, 상수, 그리고 Si/SiGe 상용 척도 {#sec-b-units}
 
 | 항목 | 자주 쓰는 환산 (CODATA 2022 [3]) |
@@ -97,6 +95,8 @@ $$
 | 에너지 변화율 | $1\,\mu\mathrm{eV/ns}=10^3\,\mu\mathrm{eV}/\mu\mathrm{s}$. 1차원 경로에서 $\dot\delta=(\partial_X\delta)\dot X$. |
 
 $h$를 쓰면 주기 수가, $\hbar$를 쓰면 라디안 단위 각도가 나온다.
+
+\Needspace{88mm}
 
 ### Si/SiGe 양자점의 자주 쓰는 물리 척도
 
@@ -128,6 +128,8 @@ $$
 
 도착 밀도행렬을 $\rho_f$라 하고 $\Pi_e=|e_f\rangle\langle e_f|$, $\Pi_\downarrow=|\downarrow_f\rangle\langle\downarrow_f|$를 도착점 기저에서 정의한다. 상태와 사영 연산자는 같은 기저로 적는다.
 
+바닥 궤도만 남겨 유효 모형을 만드는 계산은 **부분공간 투영**이라 부른다. 도착 상태에서 특정 결과를 골라 확률을 계산할 때는 **사영 연산자**를 쓴다. 두 문맥 모두 선형대수의 사영을 사용한다.
+
 | 본문 기호와 용어 | 영어 표기 | 계산 또는 판독 기준 |
 |---------------------------|----------------------------------------|-------------------------------------------------------|
 | $P_e$, 밸리 여기 확률 | valley excitation probability | $\operatorname{Tr}[\rho_f(I_s\otimes\Pi_e)]$. 순간 곱기저 인덱스 0과 2의 합. |
@@ -136,7 +138,7 @@ $$
 | $C_{xy}$, 가로 스핀 결맞음 | transverse spin coherence | $\rho_s=\operatorname{Tr}_v\rho_f$에서 $2\lvert(\rho_s)_{\downarrow\uparrow}\rvert$. |
 | $F$, 상태 충실도 | state fidelity | 순수 목표 상태 $\psi$에 대해 $\langle\psi\mid\rho_s\mid\psi\rangle$. |
 | $F_{\mathrm{avg}},\ F_{\mathrm{cal}},\ F_{\mathrm{proc}}$ | average gate / calibrated / process fidelity | 6개 블로흐 축 평균(보정 전·후), 동일 목표의 큐비트 CPTP 채널에서는 $F_{\mathrm{avg}}=(2F_{\mathrm{proc}}+1)/3$ (13.3·14.4절). |
-| $P_S,\ P_{\mathrm{read}}$ | singlet return / sensor classification probability | 이상적 싱글렛 귀환 확률과 센서의 싱글렛 판정 비율. 두 판정 확률이 일정하면 $P_{\mathrm{read}}=b+(a-b)P_S$ (13.4절). |
+| $P_S,\ P_{\mathrm{read}}$ | singlet return / sensor classification probability | 이상적 단일항 귀환 확률과 센서의 단일항 판정 비율. 두 판정 확률이 일정하면 $P_{\mathrm{read}}=b+(a-b)P_S$ (13.4절). |
 | $T_1,\ T_{1,v},\ T_2^*$ | spin relaxation / valley relaxation / inhomogeneous dephasing time | 스핀 평형 이완, 들뜬 밸리 수명, 준정적 잡음의 가우스 결맞음 시간(11·13장). |
 
 순수 상태의 순간 곱기저 성분이 $\mathbf c=(c_0,c_1,c_2,c_3)^{\mathsf T}$라면 $P_e=|c_0|^2+|c_2|^2$이고 $P_{\downarrow,e}=|c_2|^2$다. 잡음을 넣어 얻은 여러 시행의 앙상블 결맞음은 $\rho_s$를 먼저 평균한 뒤 가로 성분의 절댓값을 취한다(14.5절). 스핀과 밸리가 함께 바뀌는 공명 전이를 가리킬 때는 **스핀–밸리 플립플롭**(spin–valley flip-flop)이라 쓴다.
@@ -146,7 +148,7 @@ $$
 | 한국어 표준 용어 | 영어 표기 |
 |----------------------------------------|---------------------------------------------------|
 | 밸리 준위 간격 | valley splitting |
-| 고정 벌크 밸리 기저 / 순간 밸리 고유기저 | fixed bare-valley basis / instantaneous valley eigenbasis |
+| 고정 bare-valley 기저 / 순간 밸리 고유기저 | fixed bare-valley basis / instantaneous valley eigenbasis |
 | 합금 무질서 / 공간 상관 | alloy disorder / spatial correlation |
 | 회피 교차 / 최소 간격 / 측면 교차([12.1절](../../chapters/12/chapter12.ko.md#sec-resonance-locations)) | avoided crossing / minimum gap / flank crossing |
 | 단열 추종 / 비결합 상태 유지 | adiabatic following / diabatic survival |
@@ -184,7 +186,7 @@ $$
 $$
    새 행렬의 윗줄 오른쪽은 $(3-4i)\,\mu\mathrm{eV}$이고 고유에너지는 여전히 $\pm5\,\mu\mathrm{eV}$다. 코드에서 $\psi$만 교환하고 이전 $\Pi_e$를 그대로 쓰면 $P_e=0.90$이 나온다. 두 값 모두 0과 1 사이이므로 확률의 범위만 검사해서는 이 오류를 찾을 수 없다.
 
-\clearpage
+\Needspace{48mm}
 
 ### 검산 2 · 4준위 기저 순서와 부분 추적 불변성
 
@@ -197,7 +199,9 @@ $$
 
 성분을 $2\times 2$ 배열 $A$로 접으면 $\rho_s=A A^\dagger$다. 같은 상태를 인덱스 순열 $(0,2,1,3)$으로 밸리 바깥 순서에 놓거나(행=밸리, 열=스핀이므로 $\rho_s = A_{\mathrm{vo}}^\mathsf T A_{\mathrm{vo}}^*$), 고정 bare-valley 기저로 변환한 뒤($\Psi = (I_s\otimes U_v)\mathbf c$) 부분 추적을 수행해도 $\rho_s$와 $C_{xy}=\sqrt{0.68}\simeq 0.824621$은 정확히 불변이다.
 
-~~~
+\Needspace{125mm}
+
+~~~python
 import numpy as np
 
 # 1. 2-level valley basis check (E_VS = 10 ueV, P_e = 0.10 in all three bases)
@@ -230,8 +234,6 @@ NumPy의 `eigh`는 에너지 오름차순인 $(g,e)$로 열을 반환하므로, 
 
 ### 참고문헌
 
-[1] [Künne et al., *Nature Communications* 15, 4977 (2024), 식 (5)](https://doi.org/10.1038/s41467-024-49182-4).
-
-[2] [Volmer et al., *Nature Communications* 17, 5448 (2026), 식 (4)](https://doi.org/10.1038/s41467-026-74382-5).
-
-[3] [NIST, 2022 CODATA Recommended Values of the Fundamental Physical Constants](https://physics.nist.gov/cuu/pdf/all.pdf).
+1. M. Künne et al., *Nature Communications* **15**, 4977 (2024). 식 (5). [DOI](https://doi.org/10.1038/s41467-024-49182-4)
+2. M. Volmer et al., *Nature Communications* **17**, 5448 (2026). 식 (4). [DOI](https://doi.org/10.1038/s41467-026-74382-5)
+3. NIST, *2022 CODATA Recommended Values of the Fundamental Physical Constants*. [NIST 자료](https://physics.nist.gov/cuu/pdf/all.pdf)

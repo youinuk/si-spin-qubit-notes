@@ -1,9 +1,9 @@
 """Differentiate the midpoint propagator of the Chapter 14 four-level model with JAX.
 
-Reproduces all numerical tables and verification checks in Appendix A v2:
+Reproduces all numerical tables and verification checks in Appendix A:
   1. 3-variable toy graph forward / JVP / VJP check (Example A.2).
   2. Chapter 14 four-level midpoint propagation (N = 40..640) and SciPy cross-check.
-  3. 2x2 Jacobian, JVP, and weighted VJP verification (Section A.4).
+  3. Two-duration 2x2 Jacobian, JVP, and weighted VJP verification (Section A.4).
   4. Central-difference sweep across h = 1e-11 .. 1e-1 ueV (Section A.5).
   5. Common random numbers (CRN) check for stochastic position noise.
 """

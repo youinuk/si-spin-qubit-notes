@@ -1,6 +1,6 @@
 # Editorial Work Plan
 
-The Part I cases follow the same measurement chain from device tuning to gates, transport, and repeated parity checks. Chapters 1–6 are in development. The Korean Chapters 7–14 and Appendices A–B form the collected edition.
+The Part I cases follow the same measurement chain from device tuning to gates, transport, and repeated parity checks. Chapters 1–6 are in development. Chapters 7–14 and Appendices A–B form the Korean and English collected editions.
 
 ## Part I cases
 

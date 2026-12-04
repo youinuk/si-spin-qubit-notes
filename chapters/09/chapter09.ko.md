@@ -58,7 +58,7 @@ $$
 
 ![**그림 9.1.** 밸리 블로흐 구에서 본 세 가지 경우. (a) 위상이 고정되면 기준 축의 길이만 변한다. (b) 단열 극한에서는 상태가 회전하는 순간 바닥 상태를 따라간다. 화살표는 고유상태 방향의 변화를 나타낸다. (c) 급격한 변화의 극한에서 바닥 상태 방향이 $180^\circ$ 바뀌는 예다. 실제 상태가 처음 방향에 남으므로 새 들뜬 상태와 겹친다.](figures/commuting-vs-rotating.png){#fig-commuting-vs-rotating}
 
-## 9.3 고유벡터의 회전 속도 $\langle e(t) \mid \partial_t g(t) \rangle$ 직접 유도하기 {#sec-nonadiabatic-coupling}
+## 9.3 밸리 고유벡터의 회전 속도 유도 {#sec-nonadiabatic-coupling}
 
 이제 방금 본 기하학적 직관을 수식으로 정확히 옮겨 보자. 서로 수직인 두 단위벡터 $|g(t)\rangle$와 $|e(t)\rangle$가 시간에 따라 회전한다고 생각하자. 짧은 시간 $dt$ 뒤의 바닥 상태 $|g(t+dt)\rangle$를 현재 들뜬 상태 $\langle e(t)|$에 투영하면 다음과 같다.
 
@@ -74,7 +74,7 @@ $$
 
 ### 고유상태를 미분해 계산하기
 
-7.5절에서 구한 순간 고유상태를 고정 밸리 기저로 쓰면 다음과 같다.
+7.5절에서 구한 순간 고유상태를 고정 bare-valley 기저로 쓰면 다음과 같다.
 
 $$
 |g(t)\rangle = \frac{1}{\sqrt 2}\bigl(|+z\rangle - e^{-i\phi_v(t)}|-z\rangle\bigr),
@@ -109,9 +109,9 @@ $$
 
 같은 공간 무질서 지형($\partial_X\Delta_{\mathrm{int}}$ 고정)을 **이동 속도 $v$를 2배 높여 지나가면 $\dot\Delta_{\mathrm{int}}$와 같은 위치에서 평가한 위상 회전율 $\dot\phi_v$도 2배가 된다.**
 
-## 9.4 회전 좌표계 $H_{\mathrm{inst}}$ 유도와 기저 변환항 {#sec-rotating-frame}
+## 9.4 이동 기저의 해밀토니안과 기저 변환항 {#sec-rotating-frame}
 
-같은 상태를 고정 기저의 성분으로 적을 수도 있고, 매 순간의 $|e(t)\rangle$, $|g(t)\rangle$에 대한 성분으로 적을 수도 있다. 두 번째 방법에서는 기저의 변화까지 함께 미분한다. 2장의 구동 회전계와 여기서 쓰는 이동 기저에는 모두 $-i\hbar U^\dagger\dot U$가 생긴다. 2장의 $U$는 구동 주파수에 맞춰 스핀 축 주위로 회전하고, 여기의 $U$는 $X(t)$에 따라 바뀌는 순간 밸리 고유벡터를 열로 갖는다.
+같은 상태를 고정 기저의 성분으로 적을 수도 있고, 매 순간의 $|e(t)\rangle$, $|g(t)\rangle$에 대한 성분으로 적을 수도 있다. 두 번째 방법에서는 기저의 변화까지 함께 미분한다. 1부 2장의 구동 회전계와 여기서 쓰는 이동 기저에는 모두 $-i\hbar U^\dagger\dot U$가 생긴다. 그 장의 $U$는 구동 주파수에 맞춰 스핀 축 주위로 회전하고, 여기의 $U$는 $X(t)$에 따라 바뀌는 순간 밸리 고유벡터를 열로 갖는다.
 
 - **방법 1 — 고정 bare-valley 기저 $\{|+z\rangle, |-z\rangle\}$ (정지 좌표계):** 기저 축이 움직이지 않으므로 실제 물리적 해밀토니안 $H_v(t)$만으로 슈뢰딩거 방정식을 그대로 푼다.
 $$
@@ -119,7 +119,7 @@ i\hbar\,\partial_t|\psi(t)\rangle = H_v(X(t))\,|\psi(t)\rangle .
 $$
 도착 시각 $t_f$에서의 들뜬 상태 확률은 최종 상태를 그 위치의 들뜬 상태에 투영한 $P_e = |\langle e(t_f)\mid\psi(t_f)\rangle|^2$다.
 
-- **방법 2 · 순간 고유기저 $\{|e(t)\rangle,|g(t)\rangle\}$.** 매 순간의 고유상태에 대한 계수를 푼다. 기저 자체의 시간 변화가 $-i\hbar U^\dagger\dot U$로 들어간다.
+- **방법 2 · 순간 고유기저(instantaneous eigenbasis) $\{|e(t)\rangle,|g(t)\rangle\}$.** 매 순간의 고유상태에 대한 계수를 푼다. 기저 자체의 시간 변화가 $-i\hbar U^\dagger\dot U$로 들어간다.
 
 ### 곱의 미분법으로 기저 변환 유도하기
 
@@ -186,11 +186,13 @@ $$
 
 $-i\hbar U^\dagger\dot U$는 자연계에 새로 추가된 물리적 상호작용이 아니라 **고정 기저의 방정식 $i\hbar\partial_t|\psi\rangle = H_v|\psi\rangle$를 회전 좌표계로 변환할 때 곱의 미분법에서 생긴 수학적 항**이다.
 
-- 고정 밸리 기저에서는 $\Delta_{\mathrm{int}}(X(t))$를 넣은 $H_v$로 진화시킨다.
+- 고정 bare-valley 기저에서는 $\Delta_{\mathrm{int}}(X(t))$를 넣은 $H_v$로 진화시킨다.
 - 순간 고유기저에서는 대각화한 $U^\dagger H_v U$에 기저 변환항을 더한다. 이 항을 빼면 바닥 상태에서 출발해도 모든 경로에서 $P_e=0$이라고 잘못 계산한다.
 - 두 항을 같은 기저로 표현하는 것부터 확인해야 한다. 그림 9.4의 의도적 오류는 순간 기저의 변환항을 $U(\cdot)U^\dagger$로 고정 기저에 다시 옮긴 뒤 $H_v$에 더한 경우다. 이동하는 궤도 기저까지 포함할 때의 투영은 별도로 다룬다.
 
-![**그림 9.2.** 8장 예제 8.4의 10–20 nm 직선 경로($\Delta_{\mathrm{int}}: 5+5i \to 5i \to -5+5i\,\mu\mathrm{eV}$)를 통과 시간 $T = 0.1, 0.5, 1.0\,\mathrm{ns}$로 지날 때의 국소 물리량 프로파일. (a) 순간 간격 $E_{\mathrm{VS}}(X)$는 중앙 $X=15\,\mathrm{nm}$에서 최솟값 $10\,\mu\mathrm{eV}$를 찍는다. (b) 회전 결합 에너지 $|V(X)| = \hbar|\dot\phi_v|/2$는 중앙에서 최대가 되며 속도에 정비례한다. (c) 국소 단열성 척도 $\eta_v(X) = |V|/E_{\mathrm{VS}}$ 역시 중앙에서 정점을 찍는다($T=0.1\,\mathrm{ns}$일 때 $0.66$).](figures/rotating-frame-terms.png){#fig-rotating-frame-terms}
+~~~{=latex}
+\Needspace{86mm}
+~~~
 
 **예제 9.2 (같은 10 nm 경로를 $T = 10\,\mathrm{ns}, 1\,\mathrm{ns}, 0.1\,\mathrm{ns}$로 지날 때의 중앙 $\eta_v$ 계산).**
 8장 예제 8.4의 $10\text{--}20\,\mathrm{nm}$ 구간에서 $\Delta_R$가 $+5$에서 $-5\,\mu\mathrm{eV}$로 선형 변하고 $\Delta_I = 5\,\mu\mathrm{eV}$라 하자. 총 통과 시간을 $T$라 하면 $\dot\Delta_{\mathrm{int}}=(-10\,\mu\mathrm{eV})/T$다. 아래 수식에서 $T_{\mathrm{ns}}=T/(1\,\mathrm{ns})$로 적는다.
@@ -207,6 +209,8 @@ $$
 | $10\,\mathrm{ns}$ | $1\,\mathrm{m/s}$ | $0.20\,\mathrm{rad/ns}$ | $0.0658\,\mu\mathrm{eV}$ | $0.0066$ |
 | $1\,\mathrm{ns}$ | $10\,\mathrm{m/s}$ | $2.00\,\mathrm{rad/ns}$ | $0.658\,\mu\mathrm{eV}$ | $0.0658$ |
 | $0.1\,\mathrm{ns}$ | $100\,\mathrm{m/s}$ | $20.0\,\mathrm{rad/ns}$ | $6.58\,\mu\mathrm{eV}$ | $0.658$ |
+
+![**그림 9.2.** 8장 예제 8.4의 10–20 nm 직선 경로($\Delta_{\mathrm{int}}: 5+5i \to 5i \to -5+5i\,\mu\mathrm{eV}$)를 통과 시간 $T = 0.1, 0.5, 1.0\,\mathrm{ns}$로 지날 때의 국소 물리량 프로파일. (a) 순간 간격 $E_{\mathrm{VS}}(X)$는 중앙 $X=15\,\mathrm{nm}$에서 최솟값 $10\,\mu\mathrm{eV}$를 찍는다. (b) 회전 결합 에너지 $|V(X)| = \hbar|\dot\phi_v|/2$는 중앙에서 최대가 되며 속도에 정비례한다. (c) 국소 단열성 척도 $\eta_v(X) = |V|/E_{\mathrm{VS}}$ 역시 중앙에서 정점을 찍는다($T=0.1\,\mathrm{ns}$일 때 $0.66$).](figures/rotating-frame-terms.png){#fig-rotating-frame-terms}
 
 ## 9.5 실제 슈뢰딩거 방정식 수치 적분과 좌표계 검증 {#sec-numerical-evolution}
 
@@ -226,7 +230,7 @@ $$
 | $2.0\,\mathrm{ns}$ | $0.0329$ | $0.000530$ | $0$ |
 | $10.0\,\mathrm{ns}$ | $0.00658$ | $0.0000108$ | $0$ |
 
-표에서 특히 흥미로운 지점을 눈여겨보자. $T = 0.5\,\mathrm{ns}$($P_e = 6.24\times 10^{-4}$)가 오히려 더 느린 $T = 1.0\,\mathrm{ns}$($P_e = 1.26\times 10^{-3}$)보다 최종 여기 확률이 작다! 이는 구간 전체에 걸쳐 쌓인 비단열 진폭들이 $T \approx 0.5\,\mathrm{ns}$ 부근에서 우연히 상쇄 간섭을 일으키기 때문이며, **국소 $\eta_v$ 하나만으로 최종 확률 $P_e$를 단조롭게 읽어 낼 수 없는 이유**를 수치로 생생히 보여 준다. [2]
+표에서 특히 흥미로운 지점을 눈여겨보자. $T = 0.5\,\mathrm{ns}$($P_e = 6.24\times 10^{-4}$)가 오히려 더 느린 $T = 1.0\,\mathrm{ns}$($P_e = 1.26\times 10^{-3}$)보다 최종 여기 확률이 작다! 이는 전체 통과 시간 $T$가 $0.5\,\mathrm{ns}$에 가까울 때 경로를 따라 쌓인 비단열 진폭들이 서로 상쇄 간섭을 일으키기 때문이며, **국소 $\eta_v$ 하나만으로 최종 확률 $P_e$를 단조롭게 읽어 낼 수 없는 이유**를 수치로 생생히 보여 준다. [2]
 
 ### 수치로 직접 확인하는 좌표계 동등성과 중복 계산 오류
 
@@ -234,7 +238,7 @@ $$
 
 ![**그림 9.4.** 네 가지 수치 구현의 비교. 고정 기저와 순간 기저에서 각각 올바른 식으로 적분한 두 곡선은 그림에서 겹친다. 순간 기저의 변환항을 생략하면 0이 나온다. 고정 기저에 변환항을 다시 옮겨 더하는 오류에서는 $T=0.1\,\mathrm{ns}$에서 $P_e\simeq0.801$이 나오며, 올바른 결과는 $0.411$이다.](figures/double-counting-trap.png){#fig-double-counting-trap}
 
-## 9.6 왜 $E_{\mathrm{VS}}$ 지도만으로 부족한가 — 문헌 사례와 속도의 두 얼굴 {#sec-lima-burkard}
+## 9.6 밸리 준위 간격 지도에서 빠지는 정보 {#sec-lima-burkard}
 
 ### 사례 1 — 같은 $E_{\mathrm{VS}}(t)$, 전혀 다른 전이 확률 (Lima & Burkard, *PRB* 2025)
 
@@ -303,10 +307,10 @@ $$
 
 **(a)**
 
-- $t = 0$: $\Delta = 8 + 4i$, $|\Delta|^2 = 80$, $|\Delta| = \sqrt{80} \simeq 8.944\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} \simeq 17.89\,\mu\mathrm{eV}$.
-  $\Delta^*\dot\Delta = (8 - 4i)(-4) = -32 + 16i \implies \dot\phi_v = \frac{16}{80} = 0.20\,\mathrm{rad/ns}$.
-- $t = 2\,\mathrm{ns}$: $\Delta = 4i$, $|\Delta|^2 = 16$, $|\Delta| = 4\,\mu\mathrm{eV} \implies E_{\mathrm{VS}} = 8.00\,\mu\mathrm{eV}$.
-  $\Delta^*\dot\Delta = (-4i)(-4) = +16i \implies \dot\phi_v = \frac{16}{16} = 1.00\,\mathrm{rad/ns}$.
+- $t = 0$: $\Delta = (8+4i)\,\mu\mathrm{eV}$, $|\Delta|^2 = 80\,(\mu\mathrm{eV})^2$, $E_{\mathrm{VS}} = 2|\Delta| \simeq 17.89\,\mu\mathrm{eV}$.
+  $\Delta^*\dot\Delta = (-32+16i)\,(\mu\mathrm{eV})^2/\mathrm{ns}$, $\dot\phi_v = \frac{16}{80}\,\mathrm{rad/ns} = 0.20\,\mathrm{rad/ns}$.
+- $t = 2\,\mathrm{ns}$: $\Delta = 4i\,\mu\mathrm{eV}$, $|\Delta|^2 = 16\,(\mu\mathrm{eV})^2$, $E_{\mathrm{VS}} = 2|\Delta| = 8.00\,\mu\mathrm{eV}$.
+  $\Delta^*\dot\Delta = 16i\,(\mu\mathrm{eV})^2/\mathrm{ns}$, $\dot\phi_v = \frac{16}{16}\,\mathrm{rad/ns} = 1.00\,\mathrm{rad/ns}$.
 
 **(b)** (a)에서 구한 각 위치의 위상 회전율을 $|V|=\hbar|\dot\phi_v|/2$에 넣는다. 그 위치의 준위 간격으로 나누면 $\eta_v$가 된다.
 
@@ -345,7 +349,7 @@ $$
 \langle e|\dot g\rangle = +\frac{i\dot\phi_v}{2},\qquad
 \langle g|\dot e\rangle = +\frac{i\dot\phi_v}{2}.
 $$
-(주의: $\langle g|$에서 $|-z\rangle$ 앞에 마이너스가 붙고 $|\dot e\rangle$에도 마이너스가 붙어 곱하면 $+i\dot\phi_v/2$가 된다.) 여기에 $-i\hbar$를 곱하면:
+$\langle g|\dot e\rangle$에서 $\langle g|$의 $\langle -z|$ 성분과 $|\dot e\rangle$의 $|-z\rangle$ 성분 앞에 각각 마이너스가 붙는다. 두 위상 인자가 상쇄되면 곱은 $+i\dot\phi_v/2$다. 여기에 $-i\hbar$를 곱하면 다음 행렬을 얻는다.
 $$
 -i\hbar U^\dagger\dot U = -i\hbar\begin{pmatrix} -i\dot\phi_v/2 & +i\dot\phi_v/2 \\ +i\dot\phi_v/2 & -i\dot\phi_v/2 \end{pmatrix}
 = \frac{\hbar\dot\phi_v}{2}\begin{pmatrix} -1 & +1 \\ +1 & -1 \end{pmatrix}.
@@ -370,7 +374,7 @@ $$
 
 ### 참고문헌
 
-1. Losert et al., *PRX Quantum* **5**, 040322 (2024). §III–IV, 셔틀링 경로와 밸리 동역학. [DOI](https://doi.org/10.1103/PRXQuantum.5.040322)
-2. Tong et al., *Physical Review Letters* **95**, 110407 (2005). 국소 단열 조건의 적용 한계. [DOI](https://doi.org/10.1103/PhysRevLett.95.110407)
-3. Lima and Burkard, *Physical Review B* **111**, 235439 (2025). 유한 구간의 부분 Landau–Zener 모형과 셔틀링. [DOI](https://doi.org/10.1103/y4xf-zjjx)
-4. Volmer et al., *Nature Communications* **17**, 5448 (2026). 컨베이어 소자의 $E_{\mathrm{VS}}$ 지도와 스핀 결맞음. [DOI](https://doi.org/10.1038/s41467-026-74382-5)
+1. M. P. Losert et al., *PRX Quantum* **5**, 040322 (2024). §III–IV, 셔틀링 경로와 밸리 동역학. [DOI](https://doi.org/10.1103/PRXQuantum.5.040322)
+2. D. M. Tong et al., *Physical Review Letters* **95**, 110407 (2005). 국소 단열 조건의 적용 한계. [DOI](https://doi.org/10.1103/PhysRevLett.95.110407)
+3. J. R. F. Lima and G. Burkard, *Physical Review B* **111**, 235439 (2025). 유한 구간의 부분 Landau–Zener 모형과 셔틀링. [DOI](https://doi.org/10.1103/y4xf-zjjx)
+4. M. Volmer et al., *Nature Communications* **17**, 5448 (2026). 컨베이어 소자의 $E_{\mathrm{VS}}$ 지도와 스핀 결맞음. [DOI](https://doi.org/10.1038/s41467-026-74382-5)

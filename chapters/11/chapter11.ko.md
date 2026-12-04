@@ -25,17 +25,17 @@ $$
 
 - **$H_{\mathrm{orb}}$ (궤도 항):** 양자점의 운동에너지와 게이트·양자우물이 만드는 매끄러운 구속 퍼텐셜을 담는다. 바닥 $s$-궤도와 높은 $p, d$-궤도 사이의 에너지 간격($\Delta E_{\mathrm{orb}} \sim 1\text{--}3\,\mathrm{meV}$)을 정한다.
 - **$U_{\mathrm{int}}$ (계면·합금 퍼텐셜):** 원자층 단차, 거칠기, 합금 무질서를 포함하며 밸리 파동함수와 밸리 간 결합 $\Delta_{\mathrm{int}}$를 결정한다.
-- **$\frac{g\mu_B}{2}\mathbf B(\mathbf r)\cdot\boldsymbol\sigma$ (위치 의존 제만 항):** 외부 균일 자기장과 마이크로자석 등이 만드는 공간 변화 자기장 $\mathbf B(\mathbf r)$을 모두 포함한다.
+- **$\frac{g\mu_B}{2}\mathbf B(\mathbf r)\cdot\boldsymbol\sigma$ (위치 의존 제만 항):** 외부 균일 자기장과 미세자석(micromagnet) 등이 만드는 공간 변화 자기장 $\mathbf B(\mathbf r)$을 모두 포함한다.
 - **$H_{\mathrm{SO}}$ (고유·계면 스핀–궤도 결합):** Si/SiGe 양자우물에서는 계면의 반전 대칭 깨짐이 고유 SOC의 주요 원인이다. 대표적인 계면 모형에서 Rashba형은 $p_y\sigma_x-p_x\sigma_y$, Dresselhaus형은 $p_x\sigma_x-p_y\sigma_y$의 운동량–스핀 조합을 포함한다. 계면 프로파일을 포함한 연산자를 밸리–궤도 상태에 투영하면 스핀과 밸리가 함께 바뀌는 비대각 행렬원소에 기여할 수 있다. [3]
 
-균일 자기장의 제만 항은 스핀에만 작용한다. 고유 SOC에서는 운동량이 스핀과 결합하고, 합성 SOC에서는 위치에 따라 달라지는 제만 항이 전자의 위치와 스핀을 연결한다. 양자점 중심을 조금 흔들면 전자 파동함수의 공간 분포가 바뀐다. 이를 원래 점의 궤도 기저로 전개하면 들뜬 궤도의 작은 성분으로 나타나며, 실제 궤도 여기 없이도 이 변위로 스핀을 구동할 수 있다.
+균일 자기장의 제만 항은 스핀에만 작용한다. 고유 스핀–궤도 결합(intrinsic SOC)에서는 운동량이 스핀과 결합하고, 합성 스핀–궤도 결합(synthetic SOC)에서는 위치에 따라 달라지는 제만 항이 전자의 위치와 스핀을 연결한다. 양자점 중심을 조금 흔들면 전자 파동함수의 공간 분포가 바뀐다. 이를 원래 양자점의 궤도 기저로 전개하면 들뜬 궤도의 작은 성분으로 나타나며, 실제 궤도 여기 없이도 이 변위로 스핀을 구동할 수 있다.
 
 > **중복 계산 주의:** 개념 도식에서 자기장 기울기 효과를 따로 강조하려고 $H_{\mathrm{micro}} = H_{\mathrm{orb}} + U_{\mathrm{int}} + H_Z + H_{\mathrm{SO}} + H_{\mathrm{grad}}$처럼 분리해 적기도 한다. 만약 $H_Z$ 안에 이미 위치 의존 전체 자기장 $\mathbf B(\mathbf r)$이 다 들어 있다면, $H_{\mathrm{grad}}$를 똑같은 제만 상호작용으로 한 번 더 더해선 안 된다. 위치 기울기 항은 $\mathbf B(\mathbf r)$을 양자점 중심 주변에서 전개해 꺼내는 부분항이다.
 
 스핀에만 작용하는 항($H_s \otimes I_v$)이나 밸리에만 작용하는 항($I_s \otimes H_v$)은 두 자유도를 섞지 못한다. 예를 들어 $I_s \otimes H_v$의 양쪽에 스핀이 서로 다른 두 상태를 놓으면 $\langle\uparrow|I_s|\downarrow\rangle = 0$이다. 공명하는 두 상태를 직접 연결하려면 스핀과 밸리 양쪽의 비대각 원소가 필요하다. 저에너지 모형에서는 이 결합이 직접 항으로 나타날 수도 있고, 높은 궤도를 거치는 과정에서 생길 수도 있다.
 
 
-## 11.2 네 상태만 남기면 높은 궤도의 효과는 어디로 가나 — $\mathcal P/\mathcal Q$ 투영 {#sec-orbital-projection}
+## 11.2 네 상태로의 투영과 높은 궤도의 역할 {#sec-orbital-projection}
 
 양자점 속 전자에는 무한히 많은 높은 궤도 들뜬 상태($p, d, \dots$)가 존재하지만, 우리가 큐비트로 다루는 저에너지 공간은 가장 낮은 궤도($s$-궤도)에 스핀 2개와 밸리 2개를 곱한 **4개 상태**다. 전체 힐베르트 공간을 둘로 나누자.
 
@@ -55,13 +55,13 @@ $$
 \end{aligned}
 $$
 
-연산자 곱 $PHQ$는 오른쪽에서 왼쪽으로 읽는다: **입력이 $\mathcal Q$ 공간에 있고, $H$가 작용한 결과 중 $\mathcal P$ 공간 성분만 취한다.** 둘째 식을 $|\psi_Q\rangle$에 대해 풀면 $|\psi_Q\rangle = (EI_Q - QHQ)^{-1} QHP|\psi_P\rangle$가 되고, 이를 첫째 식에 대입해 $|\psi_Q\rangle$를 소거하면 Löwdin 투영 유효 해밀토니안이 나온다. 이 소거는 $E$가 $QHQ$의 스펙트럼 밖에 있을 때 정확하다. [1]
+연산자 곱 $PHQ$는 오른쪽에서 왼쪽으로 읽는다: **입력이 $\mathcal Q$ 공간에 있고, $H$가 작용한 결과 중 $\mathcal P$ 공간 성분만 취한다.** 둘째 식을 $|\psi_Q\rangle$에 대해 풀면 $|\psi_Q\rangle = (EI_Q - QHQ)^{-1} QHP|\psi_P\rangle$가 되고, 이를 첫째 식에 대입해 $|\psi_Q\rangle$를 소거하면 뢰브딘(Löwdin) 투영 유효 해밀토니안이 나온다. 이 소거는 $E$가 $QHQ$의 스펙트럼 밖에 있을 때 정확하다. [1]
 
 $$
 \boxed{H_{\mathrm{eff}}(E) = PHP + PHQ(EI_Q - QHQ)^{-1}QHP.}
 $$
 
-### 직접 작용($PHP$) vs 간접 작용($Q$ 경유)의 물리적 의미와 실례
+### 직접 작용($PHP$) vs 간접 작용($\mathcal Q$ 경유)의 물리적 의미와 실례
 
 이 수식은 추상적인 행렬 조작이 아니라 아주 생생한 물리적 그림을 담고 있다.
 
@@ -75,7 +75,7 @@ $$
 
 ## 11.3 자기장 기울기와 계면이 함께 만드는 행렬 원소 {#sec-synthetic-spin-orbit}
 
-이제 11.2절의 추상적 투영 식을 실제 실리콘 양자점의 **자기장 기울기(합성 SOC) + 계면 거칠기**에 대입해 보자. 양자점 중심 $X$ 부근에서 국소 스핀 축에 수직인 횡방향 자기장 $B_\perp(x)$를 수평 변위 $\xi = x - X$에 대해 1차 테일러 전개한다($b_\perp = \partial_x B_\perp|_X$).
+이제 11.2절의 추상적 투영 식을 실제 실리콘 양자점의 **자기장 기울기(합성 SOC) + 계면 거칠기**에 대입해 보자. 양자점 중심 $X$ 부근에서 국소 스핀 축에 수직인 횡방향(transverse) 자기장 $B_\perp(x)$를 수평 변위 $\xi = x - X$에 대해 1차 테일러 전개한다($b_\perp = \partial_x B_\perp|_X$).
 
 $$
 B_\perp(X + \xi) \simeq B_\perp(X) + b_\perp\,\xi
@@ -96,7 +96,7 @@ $$
 - **교차항 2개 ($U_{\mathrm{int}}\!\leftarrow\! H_{\mathrm{grad}}$ 및 $H_{\mathrm{grad}}\!\leftarrow\! U_{\mathrm{int}}$):** 한 단계에서 스핀을 뒤집고 다른 단계에서 밸리를 바꾸므로, 두 순서 모두 유효 스핀–밸리 결합에 기여할 수 있다. 허용된 원소를 복소 진폭으로 더한다.
 - **제곱항 2개 ($H_{\mathrm{grad}}\!\leftarrow\! H_{\mathrm{grad}}$ 및 $U_{\mathrm{int}}\!\leftarrow\! U_{\mathrm{int}}$):** $H_{\mathrm{grad}}$가 두 번 작용하면 이 그림처럼 중간 분모가 스핀과 밸리에서 대각이고 기울기 항이 밸리를 보존하면, 두 번의 스핀 반전 뒤 스핀이 원래대로 돌아와 대각 에너지를 보정한다. $U_{\mathrm{int}}$가 두 번 작용하면 스핀은 건드리지 않은 채 **순수 밸리 에너지 및 $\Delta_{\mathrm{int}}$ 보정**에만 기여한다.
 
-![**그림 11.1.** (a) $Q$ 공간의 높은 $p$-궤도를 징검다리로 삼는 2단계 가상 과정. 1단계에서 자기장 기울기가 궤도와 스핀을 동시에 바꾸고($s\to p, \uparrow\to\downarrow$), 2단계에서 거친 계면 퍼텐셜이 궤도를 내리며 밸리를 바꾼다($p\to s, +z\to -z$). (b) $(H_{\mathrm{grad}} + U_{\mathrm{int}})^2$ 전개에서 나타나는 4가지 경로의 역할 분리. 두 교차항이 스핀–밸리 결합을 만들고, 두 제곱항은 대각 에너지·순수 밸리 보정으로 분리된다.](figures/virtual-orbital.png){#fig-virtual-orbital}
+![**그림 11.1.** (a) $\mathcal Q$ 부분공간의 높은 $p$-궤도를 중간 상태로 거치는 2단계 가상 전이(virtual transition). 1단계에서 자기장 기울기가 궤도와 스핀을 동시에 바꾸고($s\to p, \uparrow\to\downarrow$), 2단계에서 거친 계면 퍼텐셜이 궤도를 내리며 밸리를 바꾼다($p\to s, +z\to -z$). (b) 이차 투영에서 생기는 네 경로. 그림에서는 중간 상태의 에너지 분모를 생략했다. 두 교차항이 스핀–밸리 결합을 만들고, 두 제곱항은 대각 에너지·순수 밸리 보정으로 분리된다.](figures/virtual-orbital.png){#fig-virtual-orbital}
 
 **예제 11.1 (가상 궤도 경로의 크기 어림).** 중간 상태 $|q\rangle = |\downarrow, +z, p\rangle$에 대해 $\langle q|H_{\mathrm{grad}}|A\rangle = 20\,\mu\mathrm{eV}$, $\langle B|U_{\mathrm{int}}|q\rangle = 20\,\mu\mathrm{eV}$이고, 궤도 에너지 간격이 $E - E_q = -1000\,\mu\mathrm{eV}$ ($-1\,\mathrm{meV}$)라면 이 단일 가상 경로가 만드는 유효 행렬 원소는 다음과 같다.
 
@@ -122,7 +122,7 @@ $$
 
 여기서 $d_{ge} = -e\langle g|\xi|e\rangle$가 바로 **밸리 간 쌍극자 모멘트(intervalley dipole moment)**다.
 
-- **평평한 계면:** 횡방향과 밸리가 분리되는 평평한 계면 모형에서는 두 밸리가 같은 횡방향 궤도를 공유하고 밸리 성분이 직교하므로 $\langle g|\xi|e\rangle = 0 \implies M_{\mathrm{syn}} = 0$이다(그림 11.2(a) 점선).
+- **평평한 계면:** 횡방향과 밸리가 분리되는 평평한 계면 모형에서는 두 밸리가 같은 횡방향 궤도를 공유하고 밸리 성분이 직교하므로 $\langle g|\xi|e\rangle = 0 \implies M_{\mathrm{syn}} = 0$이다(그림 11.2(a)의 회색 점선).
 - **원자층 단차·거칠기가 있는 계면:** 계면 퍼텐셜이 밸리와 횡방향 궤도를 함께 섞으면 $\langle g|\xi|e\rangle$가 0이 아닐 수 있다. 두 밀도 분포의 중심은 대각 원소 $\langle g|\xi|g\rangle,\langle e|\xi|e\rangle$로 정해진다. 비대각 원소는 두 상태의 파동함수와 상대위상이 들어간 겹침 적분이므로 밀도 그림만으로 그 값을 알 수 없다.
 - **중요한 교훈:** *"계면 거칠기는 $\Delta_{\mathrm{int}}$만 만들고, 자기장 기울기는 그와 무관하게 독립적인 스핀–밸리 결합을 만든다"*고 떼어 놓을 수 없다. 자기장 기울기 $b_\perp$가 아무리 커도 계면 조건 때문에 $\langle g|\xi|e\rangle = 0$이 되는 위치에서는 이 경로의 스핀–밸리 결합이 통째로 사라진다. (단, 계면에 의한 궤도 혼합을 이미 $|g\rangle, |e\rangle$에 넣어 $\langle g|\xi|e\rangle$를 계산했다면, 같은 궤도 혼합을 11.2절의 가상 경로로 중복해 더하지 않도록 주의해야 한다.)
 
@@ -142,7 +142,7 @@ $$
 > **미시 계산 도구 노트 (1-band 유효질량 vs 2-band $\mathbf k\cdot\mathbf p$ vs Tight-Binding — Salamone et al. 2026):** 지금까지 7–10장에서 쓴 출발점은 두 밸리가 같은 포락선 $F(\mathbf r)$을 공유한다고 두는 **1-band 유효질량 근사**다. 반면 $\langle g|\xi|e\rangle$ 같은 밸리–궤도 혼합을 정밀히 계산하려면, 원자 수십만 개의 궤도를 일일이 푸는 무거운 **원자 단위 tight-binding(TB)** 외에도 실리콘 브릴루앙 영역 경계 $X$점($k_z = 2\pi/a_0$)에서 축퇴된 두 전도대($\Delta_1, \Delta_2'$)를 결합 방정식으로 푸는 저비용 **2-band $\mathbf k\cdot\mathbf p$ 모델**을 쓸 수 있다. Salamone 등(2026)은 2-band $\mathbf k\cdot\mathbf p$ 모델만으로 TB와 정량 비교 가능한 $E_{\mathrm{VS}}$, 밸리–궤도 혼합, 밸리 간 쌍극자 행렬원소를 효율적으로 얻을 수 있음을 보였다. [7]
 
 
-## 11.4 $4\times 4$ 해밀토니안에서 공명 $2\times 2$ 블록 $H_{\mathrm{res}}$ 오려내기 {#sec-four-state-resonance}
+## 11.4 네 준위 해밀토니안의 두 준위 공명 블록 {#sec-four-state-resonance}
 
 이제 투영을 마친 저에너지 4준위 공간의 전체 $4\times 4$ 해밀토니안을 적어 보자. 기저 순서는 스핀 고유상태와 순간 밸리 고유상태의 곱인 **$(|\uparrow, e\rangle,\, |\uparrow, g\rangle,\, |\downarrow, e\rangle,\, |\downarrow, g\rangle)$**로 둔다. 두 에너지 간격의 합을 $\Sigma = E_Z + E_{\mathrm{VS}}$, 차를 $\delta = E_Z - E_{\mathrm{VS}}$라 쓰면, 결합이 없을 때 네 상태의 에너지는 위에서부터 $+\Sigma/2$, $+\delta/2$, $-\delta/2$, $-\Sigma/2$다.
 
@@ -185,7 +185,7 @@ $$
 $$
 
 
-## 11.5 종방향 에너지 이동 vs 횡방향 스핀 반전 — 16개 파울리 전개와 SpinBus 사례 {#sec-longitudinal-and-transverse}
+## 11.5 종방향 에너지 이동과 횡방향 스핀 반전 — 16개 파울리 전개와 SpinBus 사례 {#sec-longitudinal-and-transverse}
 
 4준위 공간의 임의의 에르미트 해밀토니안은 스핀 파울리 행렬 $\sigma_i$ ($i=0,x,y,z$)와 밸리 파울리 행렬 $\tau_j$ ($j=0,x,y,z$)의 텐서곱 **16개**로 전개할 수 있다($\sigma_0 = I_s$, $\tau_0 = I_v$).
 
@@ -235,12 +235,12 @@ $$
 
 반대로 $M \neq 0$이 되어 공명 회피 교차 $2|M|$이 열리려면(그림 11.4(b)), $\lambda\,\sigma_x\otimes\tau_x^{\mathrm{eig}}$처럼 **스핀을 뒤집는 횡방향 스핀 연산자($\sigma_x, \sigma_y$)와 밸리를 바꾸는 연산자($\tau_x^{\mathrm{eig}}, \tau_y^{\mathrm{eig}}$)가 함께 들어 있어야 한다.** (실제 SpinBus 식 (5) 전체에는 이와 별도로 횡방향 스핀 항이 따로 포함된다.)
 
-![**그림 11.4.** 종방향 결합과 횡방향 결합의 결정적 차이($E_Z = 50\,\mu\mathrm{eV}$). (a) 종방향 결합 $\kappa_x\,\sigma_z\otimes\tau_z^{\mathrm{eig}}$ ($\kappa_x = 2\,\mu\mathrm{eV}$)는 두 밸리의 제만 간격을 $E_Z \pm 2\kappa_x$로 바꾸지만 $M = 0$이므로 $E_{\mathrm{VS}} = 50\,\mu\mathrm{eV}$에서 회피 교차가 열리지 않고 그대로 교차한다. (b) 횡방향 결합 $\lambda\,\sigma_x\otimes\tau_x^{\mathrm{eig}}$ ($|M| = 2\,\mu\mathrm{eV}$)는 두 상태를 섞어 공명 갭 $2|M| = 4\,\mu\mathrm{eV}$를 연다.](figures/spinbus-vs-flipflop.png){#fig-spinbus-vs-flipflop}
+![**그림 11.4.** 종방향(longitudinal) 결합과 횡방향 결합의 결정적 차이($E_Z = 50\,\mu\mathrm{eV}$). (a) 종방향 결합 $\kappa_x\,\sigma_z\otimes\tau_z^{\mathrm{eig}}$ ($\kappa_x = 2\,\mu\mathrm{eV}$)는 두 밸리의 제만 간격을 $E_Z \pm 2\kappa_x$로 바꾸지만 $M = 0$이므로 $E_{\mathrm{VS}} = 50\,\mu\mathrm{eV}$에서 회피 교차가 열리지 않고 그대로 교차한다. (b) 횡방향 결합 $\lambda\,\sigma_x\otimes\tau_x^{\mathrm{eig}}$ ($|M| = 2\,\mu\mathrm{eV}$)는 두 상태를 섞어 공명 갭 $2|M| = 4\,\mu\mathrm{eV}$를 연다.](figures/spinbus-vs-flipflop.png){#fig-spinbus-vs-flipflop}
 
 **예제 11.3 (SpinBus 종방향 항의 4준위 에너지 확인).** $E_Z = 50\,\mu\mathrm{eV}$, $\Delta_x = 20\,\mu\mathrm{eV}$ ($E_{\mathrm{VS}} = 40\,\mu\mathrm{eV}$), $\kappa_x = 0.5\,\mu\mathrm{eV}$일 때 네 고유에너지는 다음과 같다.
 
-- $|\uparrow, e\rangle$: $+25 + 20 + 0.5 = +45.5\,\mu\mathrm{eV}$, $\quad|\downarrow, e\rangle$: $-25 + 20 - 0.5 = -5.5\,\mu\mathrm{eV}$ $\implies$ 들뜬 밸리 제만 간격 $= 51.0\,\mu\mathrm{eV}$.
-- $|\uparrow, g\rangle$: $+25 - 20 - 0.5 = +4.5\,\mu\mathrm{eV}$, $\quad|\downarrow, g\rangle$: $-25 - 20 + 0.5 = -44.5\,\mu\mathrm{eV}$ $\implies$ 바닥 밸리 제만 간격 $= 49.0\,\mu\mathrm{eV}$.
+- **들뜬 밸리.** 위 스핀의 에너지는 $+25 + 20 + 0.5 = +45.5\,\mu\mathrm{eV}$, 아래 스핀의 에너지는 $-25 + 20 - 0.5 = -5.5\,\mu\mathrm{eV}$다. 두 에너지의 차는 $51.0\,\mu\mathrm{eV}$다.
+- **바닥 밸리.** 위 스핀의 에너지는 $+25 - 20 - 0.5 = +4.5\,\mu\mathrm{eV}$, 아래 스핀의 에너지는 $-25 - 20 + 0.5 = -44.5\,\mu\mathrm{eV}$다. 두 에너지의 차는 $49.0\,\mu\mathrm{eV}$다.
 
 두 밸리의 제만 간격은 $2.0\,\mu\mathrm{eV}$($=4\kappa_x$)만큼 다르지만, $M = 0$이므로 $|\uparrow, g\rangle$와 $|\downarrow, e\rangle$ 사이에 스핀 반전 통로는 전혀 열리지 않는다.
 
@@ -285,11 +285,11 @@ $$
 
 이 채널만 남기면 $\Gamma_{i\to f}\simeq w_B\,\Gamma_v(\omega_{if})$다. $\Gamma_v(\omega_{if})$는 같은 밸리 전이 행렬 원소를 실제 방출 주파수 $\omega_{if}=(E_i-E_f)/\hbar$의 환경 스펙트럼에 대입한 값이다. 결합을 끈 밸리 간격에서 따로 측정한 이완률과 같다고 두려면 스펙트럼이 해당 주파수 범위에서 거의 일정해야 한다. 이 조건과 일정한 하향 전이율을 가정하면 초기 고유상태의 점유율은 $e^{-t/T_1}$로 줄어든다.
 
-### 3단계 — 공명에서의 핫스폿: 왜 가우시안 포락선을 곱할 필요가 없는가?
+### 3단계 — 공명에서의 핫스폿: 왜 가우스 포락선을 곱할 필요가 없는가?
 
 위 섭동식에서 대각 보정을 포함한 $\delta_{\mathrm{eff}}$가 0에 가까워지면 섭동론이 깨진다. 이때는 11.4절의 $H_{\mathrm{res}}$를 정확히 대각화해야 하며, 아래·위 두 고유가지에 포함된 $|\downarrow, e\rangle$의 정확한 가중치는 각각 $(1 + \delta_{\mathrm{eff}}/G)/2$와 $(1 - \delta_{\mathrm{eff}}/G)/2$다($G = \sqrt{\delta_{\mathrm{eff}}^2 + 4|M|^2}$). 공명점($\delta_{\mathrm{eff}} = 0$)에서 $M\ne0$이면 각 고유가지의 가중치가 $1/2$다. 한 밸리 이완 채널이 지배하고 환경 스펙트럼이 거의 평탄하다고 둔 모형에서는 $\Gamma_1\simeq\Gamma_v/2$가 된다(그림 11.5(c)). 한쪽에서 공명을 지나며 같은 에너지 가지를 계속 추적하면 그 성격은 스핀에서 밸리로 바뀐다.
 
-즉, **핫스폿은 일정한 결합 $M$ 아래에서 두 준위가 가까워져(에너지 분모가 줄어들어) 혼합 가중치가 공명 부근에 집중되면서 자연스럽게 생기는 현상**이지, 해밀토니안의 결합 항 $M$ 자체에 인위적으로 가우시안(Gaussian) 종 모양 함수를 곱해서 만드는 현상이 아니다. [4]
+즉, **핫스폿은 일정한 결합 $M$ 아래에서 두 준위가 가까워져(에너지 분모가 줄어들어) 혼합 가중치가 공명 부근에 집중되면서 자연스럽게 생기는 현상**이지, 해밀토니안의 결합 항 $M$ 자체에 인위적으로 가우스(Gaussian) 종 모양 함수를 곱해서 만드는 현상이 아니다. [4]
 
 ![**그림 11.5.** (a) 디튜닝 $\delta_{\mathrm{eff}}/|M|$에 따른 두 고유가지 내부의 $|\downarrow,e\rangle$ 정확한 가중치. 공명에서 정확히 $0.5$로 교차한다. (b) $M$에 의한 스핀–밸리 혼합과 포논 방출을 통한 빠른 밸리 이완 통로($\Gamma_v$). (c) 각 디튜닝에서 스핀 성격이 큰 가지를 골랐을 때 단일 채널·평탄 스펙트럼 모형의 스핀 이완률 $\Gamma_1 / \Gamma_v$의 핫스폿 피크. 멀리서는 1차 섭동 $(|M|/\delta_{\mathrm{eff}})^2$(갈색 파선)과 일치하고, 공명에서는 정확 대각화(청록색 실선)에 의해 $1/2$로 포화된다.](figures/mixing-and-relaxation.png){#fig-mixing-and-relaxation}
 
@@ -313,8 +313,8 @@ $$
 
 1. 투영된 스핀–밸리 결합 $H_{\mathrm{sv}}^{\mathrm{proj}}$를 미시적 유도 없이 바로 $\lambda\,\sigma_x\otimes\tau_x$로 가정하면 어떤 두 가지 과학적 문제가 생기는가?
 2. Künne 등(2024)의 SpinBus 해밀토니안에 나오는 $\kappa_x\,\sigma_z\otimes\tau_x$ 항은 밸리 의존 스핀 분열을 만든다. 이 항이 공명 지점 $E_Z = E_{\mathrm{VS}}$에서 스핀–밸리 반전(flip-flop) 회피 교차를 열어 주는가?
-3. 계면 거칠기(단차)는 $\Delta_{\mathrm{int}}$만 만들고, 마이크로자석의 자기장 기울기 $b_\perp$는 그와 무관하게 독립적인 스핀–밸리 결합 $M$을 만든다고 볼 수 있는가?
-4. 정지 양자점의 스핀 이완 핫스폿에서 결합 $M$ 자체에 가우시안(Gaussian) 공명 함수를 곱하지 않아도 이완률이 뾰족하게 치솟는 이유는 무엇인가?
+3. 계면 거칠기(단차)는 $\Delta_{\mathrm{int}}$만 만들고, 미세자석의 자기장 기울기 $b_\perp$는 그와 무관하게 독립적인 스핀–밸리 결합 $M$을 만든다고 볼 수 있는가?
+4. 정지 양자점의 스핀 이완 핫스폿에서 결합 $M$ 자체에 가우스(Gaussian) 공명 함수를 곱하지 않아도 이완률이 뾰족하게 치솟는 이유는 무엇인가?
 
 **1번 해설.** 첫째, 미시적 상호작용(고유 SOC, 자기장 기울기 $\times$ 밸리 간 쌍극자 등)의 투영 없이 임의 계수를 붙이는 것은 물리적 근거가 없는 미정의 파라미터화다. 둘째, 연산자 형태는 스핀·밸리 기저 축의 선택에 의존하므로 기저를 명시하지 않은 기호 $\sigma_x\otimes\tau_x$ 자체에는 보편적 물리 의미가 없다.
 
@@ -367,9 +367,9 @@ $$
 
 (a) $g\mu_B/2 = 57.88\,\mu\mathrm{eV/T}$이므로 $b_\perp = 0.80\times 10^{-3}\,\mathrm{T/nm}$를 대입하면:
 $$
-M_{\mathrm{syn}} = 57.88 \times (0.80\times 10^{-3}) \times 1.5 \simeq 0.06946\,\mu\mathrm{eV} = +69.5\,\mathrm{neV}.
+M_{\mathrm{syn}} = 57.88 \times (0.80\times 10^{-3}) \times 1.5 \simeq +0.06946\,\mu\mathrm{eV} = +69.46\,\mathrm{neV}.
 $$
-고유 SOC($-40\,\mathrm{neV}$)와 합하면 $M_{\mathrm{tot}} = 69.5 - 40.0 = +29.5\,\mathrm{neV}$이고 공명 간격은 $2|M_{\mathrm{tot}}| \simeq 58.9\,\mathrm{neV}$다.
+고유 SOC($-40\,\mathrm{neV}$)와 합하면 $M_{\mathrm{tot}} \simeq (69.46 - 40.0)\,\mathrm{neV} = +29.46\,\mathrm{neV}$이고 공명 간격은 $2|M_{\mathrm{tot}}| \simeq 58.9\,\mathrm{neV}$다.
 
 (b) 완전 상쇄 조건 $M_{\mathrm{syn}} = +40\,\mathrm{neV} = 0.040\,\mu\mathrm{eV}$를 풀면:
 $$
@@ -404,7 +404,7 @@ $$
 w_B = \frac{1}{2}\!\left(1 - \frac{8.0}{\sqrt{8.0^2 + 4(0.40)^2}}\right) \simeq 0.00248\;(0.248\%).
 $$
 
-(b) 공명에서는 $w_B = 0.500$ ($50\%$)이므로 같은 밸리 이완률을 적용하는 단일 채널 모형에서 이완률 비는 $0.500 / 0.00248 \simeq 201.5$배(약 200배 증가)다.
+(b) 공명에서는 $w_B = 0.500$ ($50\%$)이므로 같은 밸리 이완률을 적용하는 단일 채널 모형에서, 공명에서의 $w_B$를 비공명에서의 반올림 전 $w_B$로 나누면 이완률의 비는 약 $201.5$다.
 
 **문제 6 풀이.**
 

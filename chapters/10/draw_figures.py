@@ -53,11 +53,11 @@ axes[0].plot(t, t, color=teal, lw=2.3, label="Diabatic state A")
 axes[0].plot(t, -t, color=brown, lw=2.3, label="Diabatic state B")
 axes[0].axvline(0, color=gray, lw=0.8, alpha=0.6)
 axes[0].annotate("", (2.6, 2.6), (1.3, 1.3), arrowprops={"arrowstyle": "->", "color": teal, "lw": 2.4})
-axes[0].text(2.2, 3.25, "Stays in A\n(0% A→B conversion)", ha="center", fontsize=8.6, color=teal, weight="bold")
-axes[0].text(-3.7, -3.15, "Start: A", fontsize=8.8, color=teal, weight="bold")
+axes[0].text(1.5, 3.25, "Stays in A\n(0% A→B conversion)", ha="center", fontsize=8.6, color=teal, weight="bold")
+axes[0].text(-3.7, -2.2, "Start: A", fontsize=8.8, color=teal, weight="bold")
 axes[0].set(xlabel="Time relative to crossing", ylabel="Energy (arbitrary units)",
             xticks=[-4, 0, 4], xticklabels=["Before", "0", "After"], ylim=(-4.6, 4.6))
-axes[0].legend(frameon=False, loc="lower right", fontsize=8.5)
+axes[0].legend(frameon=False, loc="lower center", fontsize=8.5)
 axes[0].set_title(r"(a) Crossing ($\Delta_\perp = 0$): no transition", loc="left", fontsize=10, weight="bold")
 
 # Right: Avoided crossing (Delta_perp != 0)
@@ -125,7 +125,8 @@ ax2.text(0.0, 5.55, r"$\Delta_\ast = 5i$", ha="center", fontsize=9.2, color=navy
 ax2.text(-5.0, 5.45, "Exit\n(-5, 5)", ha="center", fontsize=8.5)
 ax2.text(0.3, 2.5, r"$|\Delta_\perp|=5\,\mu\mathrm{eV}$", color=brown, fontsize=9, weight="bold")
 ax2.text(0.0, 3.85, r"$\dot\Delta_\ast = -5\,\mu\mathrm{eV/ns}$  ($|\alpha|=10\,\mu\mathrm{eV/ns}$)",
-         ha="center", fontsize=8.4, color=teal)
+         ha="center", fontsize=8.4, color=teal,
+         bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.88))
 ax2.set(xlim=(-6.8, 6.8), ylim=(-0.8, 6.9),
         xlabel=r"$\operatorname{Re}\Delta_{\mathrm{int}}$ ($\mu$eV)",
         ylabel=r"$\operatorname{Im}\Delta_{\mathrm{int}}$ ($\mu$eV)")
