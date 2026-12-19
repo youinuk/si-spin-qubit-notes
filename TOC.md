@@ -1,17 +1,17 @@
 # Table of Contents
 
-Chapters 7–14 and Appendices A–B are available in Korean and English. Chapters 1–6 are planned. See the [editorial work plan](WORKPLAN.md) for the Part I cases and the review sequence.
+Chapters 1–5 (Korean), Chapters 7–14 (Korean and English), and Appendices A–B (Korean and English) are available. Chapter 6 and the English translations of Chapters 1–5 are in progress. See the [editorial work plan](WORKPLAN.md) for the Part I cases and the review sequence.
 
 ## Part I — Silicon Quantum Dots and Spin Control
 
 | Chapter | Title | Topics |
 |---|---|---|
-| 1 | Silicon Quantum Dots and Spin Qubits | Confinement in Si/SiGe and Si MOS, physical gate electrodes and the charge-stability diagram, orbital, spin, and valley degrees of freedom, double-dot detuning and tunnel coupling |
-| 2 | Spin Initialization, Resonant Control, and Readout | Zeeman splitting, Larmor precession, ESR and EDSR, rotating frames, rotating-wave approximation, Rabi pulses, energy-selective readout, and Pauli spin blockade. Worked case with a charge-stability diagram, energy levels, gate pulses, and sensor traces |
-| 3 | Ramsey Interference, Coherence, and Exchange | Dynamical phase, physical and virtual Z rotations, Ramsey and echo, singlet and triplet states, exchange-based gates, and preparing and verifying a Bell state |
-| 4 | Electron and Spin Shuttling | Dot-to-dot and conveyor transport, orbital and spin adiabaticity, position-dependent magnetic fields, and conditions for phase accumulation about a fixed axis |
-| 5 | Spin Gates on a Conveyor | Periodic magnetic fields, shuttle speed and effective drive frequency, resonant conveyor EDSR, and nonadiabatic gates |
-| 6 | Reading Shuttling Experiments and Public Data | State preparation and measured signals, frequency estimation, fits and interpolation, round-trip Ramsey interferometry, Clifford randomized benchmarking, and a short introduction to surface-code syndrome measurements |
+| 1 | [Silicon Quantum Dots and Spin Qubits](chapters/01/chapter01.ko.md) · Korean | Confinement in Si/SiGe and Si MOS, physical gate electrodes and the charge-stability diagram, orbital, spin, and valley degrees of freedom, double-dot detuning and tunnel coupling, virtual gates, and readout boundaries |
+| 2 | [Spin Initialization, Resonant Control, and Readout](chapters/02/chapter02.ko.md) · Korean | Zeeman splitting, Larmor precession, ESR and EDSR, rotating frames, rotating-wave approximation, Rabi pulses, energy-selective readout, and Pauli spin blockade (singlet, 1:3, and parity). Worked case linking CSD, energy levels, gate pulses, and sensor traces |
+| 3 | [Ramsey Interference, Coherence, and Exchange](chapters/03/chapter03.ko.md) · Korean | Four-phase Ramsey interferometry, physical and virtual Z rotations, $T_1$, $T_2^*$, Hahn echo, randomized benchmarking, two-electron Fermi–Hubbard derivation of kinetic exchange $J(\varepsilon_2)$, SWAP vs. CPhase/CZ gates, and preparing and verifying a Bell state |
+| 4 | [Electron and Spin Shuttling](chapters/04/chapter04.ko.md) · Korean | Bucket-brigade dot-to-dot vs. four-phase conveyor transport, charge/orbital vs. spin adiabaticity $\eta(t)$, fixed-axis scalar phase integration vs. time-ordered evolution, round-trip dynamic/Berry phases and diabatic rotations, and turnaround $\pi$-pulse echoes |
+| 5 | [Spin Gates on a Conveyor](chapters/05/chapter05.ko.md) · Korean | Periodic magnetic fields and effective drive frequency $f_d=v/\Lambda$, resonant conveyor EDSR and $b_\perp$ synthetic-SOC trade-off, diabatic conveyor gates ($R_{45}(\pi)$ and multi-trip interference), transport-assisted two-qubit gates (CPhase, CR, SWAP), and separating Clifford RB from transport fidelities |
+| 6 | Reading Shuttling Experiments and Public Data *(planned)* | S13–S14 state preparation and measured dwell-time oscillations, frequency estimation, fits and interpolation, round-trip Ramsey interferometry, Clifford randomized benchmarking, and a short introduction to surface-code parity checks |
 
 ## Part II — Valley States and Two-Level Dynamics
 
@@ -34,4 +34,4 @@ Chapters 7–14 and Appendices A–B are available in Korean and English. Chapte
 ## Appendices
 
 - **A. [JAX Automatic Differentiation and Design Sensitivity](appendices/A/appendixA.ko.md) · [English](appendices/A/appendixA.en.md).** Scalar objectives, JVPs and VJPs, differentiating a forward simulation, and checking gradients with finite differences.
-- **B. [Notation, Bases, and Units](appendices/B/appendixB.ko.md) · [English](appendices/B/appendixB.en.md).** Laboratory and spin axes, fixed and instantaneous valley bases, tensor-product order, energy notation, and frequency units.
+- **B. [Notation, Bases, and Units](appendices/B/appendixB.ko.md) · [English](appendices/B/appendixB.en.md).** Laboratory and spin axes, Zeeman sign and logical-qubit mapping, fixed and instantaneous valley bases, tensor-product order, energy notation, and frequency units.

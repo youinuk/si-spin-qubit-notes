@@ -12,15 +12,31 @@ if (($# == 0)); then
     exit 0
 fi
 
-for chapter in "$@"; do
-    if [[ ! "$chapter" =~ ^[0-9]{2}$ || ! -f "$root/chapters/$chapter/chapter$chapter.ko.md" ]]; then
-        printf 'No Korean manuscript for chapter: %s
-' "$chapter" >&2
+for target in "$@"; do
+    if [[ "$target" == "part1" ]]; then
+        for ch in 01 02 03 04 05 06; do
+            if [[ -f "$root/chapters/$ch/chapter$ch.ko.md" ]]; then
+                bash "$0" "$ch"
+            fi
+        done
+    elif [[ "$target" =~ ^[0-9]{2}$ && -f "$root/chapters/$target/chapter$target.ko.md" ]]; then
+        mkdir -p "$root/build/$target"
+        (
+            cd -- "$root/chapters/$target"
+            pandoc "chapter$target.ko.md" --from=markdown-smart --standalone --no-highlight \
+                --template=chapter.tex --pdf-engine=xelatex \
+                --output="$root/build/$target/chapter$target.ko.pdf"
+        )
+    elif [[ "$target" =~ ^[AB]$ && -f "$root/appendices/$target/appendix$target.ko.md" ]]; then
+        mkdir -p "$root/build/appendix-$target"
+        (
+            cd -- "$root/appendices/$target"
+            pandoc "appendix$target.ko.md" --from=markdown-smart --standalone --no-highlight \
+                --template=chapter.tex --pdf-engine=xelatex \
+                --output="$root/build/appendix-$target/appendix$target.ko.pdf"
+        )
+    else
+        printf 'No Korean manuscript for target: %s\n' "$target" >&2
         exit 1
     fi
-    mkdir -p "$root/build/$chapter"
-    (
-        cd -- "$root/chapters/$chapter"
-        pandoc "chapter$chapter.ko.md" --standalone --template=chapter.tex             --pdf-engine=xelatex --output="$root/build/$chapter/chapter$chapter.ko.pdf"
-    )
 done

@@ -50,9 +50,15 @@
 {\color{heading}\fontsize{28}{38}\selectfont\bfseries
 Silicon Quantum Dot\\Spin Qubit Notes\par}
 \vspace{6pt}
-{\color{accent}\large Valley dynamics and spin--valley shuttling\par}
+{\color{accent}\large $if(subtitle)$$subtitle$$else$Valley dynamics and spin--valley shuttling$endif$\par}
 \vspace{10pt}
-English edition v3 of Chapters 7--14 and Appendices A--B. References to Chapters 1--6 use the numbering of the full lecture notes.
+$if(editionnote)$$editionnote$$else$English edition v3 of Chapters 7--14 and Appendices A--B. References to Chapters 1--6 use the numbering of the full lecture notes.$endif$
+
+\vspace{6pt}
+\noindent\textbf{\color{heading}Spin and notation convention.}\;
+Taking the local magnetic field as \(+z\), silicon electrons (\(g\simeq +2>0\)) obey \(H_Z=+(E_Z/2)\sigma_z\) in the fixed physical spin eigenbasis order \((\lvert\uparrow\rangle,\lvert\downarrow\rangle)\), so \(\lvert\downarrow\rangle\) is the ground state (\(-E_Z/2\)) and \(\lvert\uparrow\rangle\) is the excited state (\(+E_Z/2\)).
+Part I circuit notation maps \(\lvert 0\rangle\equiv\lvert\downarrow\rangle\) and \(\lvert 1\rangle\equiv\lvert\uparrow\rangle\).
+Pauli operators are denoted \(\sigma_i\) (spin), \(\tau_i^{\mathrm{ch}}\) (left/right charge), \(\tau_i^{\mathrm S}\) (singlet charge), and \(\tau_i\) (valley); see Appendix B.1 for literature comparisons.
 
 \tableofcontents
 \clearpage

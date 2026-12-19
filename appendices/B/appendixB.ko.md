@@ -6,7 +6,7 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 
 # 부록 B. 기호·기저·단위 대조표
 
-논문이나 시뮬레이션 코드를 비교할 때는 **기저 순서, 행렬원소의 위치, 부호 규약, 단위**를 먼저 맞추어야 한다. 아래 표는 7–14장과 부록 A에서 사용하는 규약을 한곳에 모은 참조표다. 마지막 절에서는 같은 물리 상태를 세 기저에 옮겨 적고 4준위 부분 추적을 검산해, 기저 변환이 준위 간격과 측정 확률을 보존함을 확인한다.
+논문이나 시뮬레이션 코드를 비교할 때는 **기저 순서, 행렬원소의 위치, 부호 규약, 단위**를 먼저 맞추어야 한다. 아래 표는 1–5장, 7–14장과 부록 A에서 사용하는 규약을 한곳에 모은 참조표다. 마지막 절에서는 같은 물리 상태를 세 기저에 옮겨 적고 4준위 부분 추적을 검산해, 기저 변환이 준위 간격과 측정 확률을 보존함을 확인한다.
 
 ## B.1 좌표와 기저 {#sec-b-bases}
 
@@ -17,10 +17,20 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 | $\xi = x - X$ | 양자점 중심 $X$로부터 전자의 상대 수평 좌표. | 11장 |
 | $\lvert+z\rangle,\lvert-z\rangle$ | 성장축 방향 $\pm k_0$ 부근의 고정 bare-valley 기저의 밸리 표지. | 7–10장, 14장 |
 | $\lvert e(X)\rangle,\lvert g(X)\rangle$ | 주어진 $X$에서 밸리 블록을 대각화해 얻는 들뜬·바닥 상태. 열 순서는 $(e,g)$다. | 9장, 11–14장 |
-| $\lvert\uparrow\rangle,\lvert\downarrow\rangle$ | 지정한 양자화 축의 스핀 상태. 공명쌍을 적을 때 $\uparrow$를 높은 에너지 쪽($+E_Z/2$)으로 둔다. | 11–14장 |
+| $\lvert\uparrow\rangle,\lvert\downarrow\rangle$ | 지정한 양자화 축의 스핀 상태. $g>0$ 실리콘에서 $\uparrow$가 높은 에너지($+E_Z/2$), $\downarrow$가 바닥($-E_Z/2$)이다. | 1–5장, 11–14장 |
+| $\lvert 0\rangle,\lvert 1\rangle$ | 1부 회로·게이트의 논리 큐비트 이름. 바닥 상태를 $\lvert 0\rangle\equiv\lvert\downarrow\rangle$, 들뜬 상태를 $\lvert 1\rangle\equiv\lvert\uparrow\rangle$로 대응시킨다. | 1–5장 |
 | $\mathcal P,\ \mathcal Q$ | 저에너지 4준위 투영 부분공간($\dim\mathcal P=4$)과 그 직교 여공간. 각각의 사영 연산자는 $P,Q$이고 $P+Q=I$다. | 11장 |
 
 **스핀 축과 성장축.** 밸리 켓 안의 $\pm z$는 결정에 붙은 이름이다. 스핀의 국소 양자화 축은 제만 항이 정한다. 스칼라 $g$를 쓰는 모형에서 $\mathbf B(X)$의 방향이 위치에 따라 기울면 국소 스핀 축도 함께 변할 수 있다. 14장의 예제는 방향이 일정한 스핀 축을 사용하므로 이동 기저 변환이 밸리에만 작용한다.
+
+**스핀 에너지 부호와 논리 기저 대응.** 전자는 음전하($-e$)를 띠므로 스핀 자기 모멘트 $\boldsymbol\mu_s$가 스핀 각운동량과 반대 방향이며, 국소 자기장 $\mathbf B$ 방향을 $+z$ 양자화 축으로 잡으면 제만 해밀토니안은 $H_Z = -\boldsymbol\mu_s\cdot\mathbf B = +\frac{1}{2}g\mu_B B_0\,\sigma_z = +\frac{E_Z}{2}\,\sigma_z$다. 실리콘 전자($g\simeq +2>0$)에서는 $\lvert\downarrow\rangle$($\sigma_z=-1$)이 바닥 상태, $\lvert\uparrow\rangle$($\sigma_z=+1$)이 들뜬 상태다(반면 $g\simeq -0.44<0$인 GaAs 문헌에서는 에너지 순서가 반대다). 이 책 전체에서는 행렬과 파울리 연산자($\sigma_i$)의 순서를 물리적 스핀 고유기저 $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$로 고정해 $H_Z=+(E_Z/2)\sigma_z$와 블로흐 방정식 $\dot{\mathbf r}=\boldsymbol\omega_L\times\mathbf r$($\boldsymbol\omega_L=\frac{g\mu_B}{\hbar}\mathbf B$)을 유지하되, 1부 회로·게이트에서는 바닥 상태를 $\lvert 0\rangle\equiv\lvert\downarrow\rangle$, 들뜬 상태를 $\lvert 1\rangle\equiv\lvert\uparrow\rangle$로 적는다. 파울리 행렬 기호는 스핀 $\sigma_i$, 좌·우 전하 $\tau_i^{\mathrm{ch}}$, 단일항 전하 블록 $\tau_i^{\mathrm S}$, 밸리 $\tau_i$로 구별한다.
+
+| 규약 구분 | 행렬 기저 순서 | 제만 해밀토니안 ($g>0$ Si) | 논리 기저 대응 | 문헌 비교 주의 |
+|:---|:---|:---|:---|:---|
+| **이 책의 표준 규약** | $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$ | $H_Z=+\frac{E_Z}{2}\sigma_z$ ($\lvert\downarrow\rangle$ 바닥) | $\lvert 0\rangle=\lvert\downarrow\rangle,\;\lvert 1\rangle=\lvert\uparrow\rangle$ | $U_{ZZ}(\pi)$의 CZ 보정은 $R_z(+\pi/2)$ |
+| **바닥 우선 행렬 관례** | $(\lvert 0\rangle,\lvert 1\rangle)=(\lvert\downarrow\rangle,\lvert\uparrow\rangle)$ | $H_Z=-\frac{E_Z}{2}Z$ | $\lvert 0\rangle=(1,0)^{\mathsf T}$ | $Z$ 회전 및 CZ 보정 부호가 반전 |
+| **GaAs 문헌 ($g<0$)** | $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$ | $g<0$이므로 $\lvert\uparrow\rangle$이 바닥 | 문헌별 별도 확인 | Si와 바닥·들뜬 스핀 이름이 반대 |
+
 
 **네 성분의 순서.** 스핀을 바깥 인덱스, 밸리를 안쪽 인덱스로 둔다(텐서곱 $\text{스핀}\otimes\text{밸리}$). NumPy에서 배열 인덱스는 0부터 센다. 밸리를 바깥 인덱스로 바꾸려면 아래 각 열에서 기존 인덱스 순서를 $(0,2,1,3)$으로 재배열한다.
 
@@ -44,7 +54,7 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 | $\mathbf h_v$ | 밸리 유효 장 $(\operatorname{Re}\Delta_{\mathrm{int}},\, -\operatorname{Im}\Delta_{\mathrm{int}},\, 0)$. 블로흐 적도 방위각은 $-\phi_v$, 바닥 상태 $\lvert g\rangle$는 반대 방향($\pi-\phi_v$)이다(8.5절). |
 | $\sigma_\Delta,\ a_x, a_y$ | 합금 무질서 모형에서 복소 결합 성분 $\Delta_R, \Delta_I$의 분산 매개변수($\operatorname{Var}=\sigma_\Delta^2/2$)와 공간 상관 길이(8.2절). 13.5절에서는 같은 $a_x,a_y$를 구속 포락선 폭의 기호로 쓴다. |
 | $E_{\mathrm{VS}}$ | 이 교재의 밸리 블록에서 $2\lvert\Delta_{\mathrm{int}}\rvert$. 두 대각 원소가 공통 이동만 갖는 경우다. |
-| $\eta_v$ | 국소 단열성 척도 $\hbar\lvert\dot\phi_v\rvert/(2E_{\mathrm{VS}})$ (9.4절). |
+| $\eta,\ \eta_v$ | 국소 단열성 척도. 스핀 축 변화는 $\eta=\lvert\dot{\hat{\mathbf n}}\rvert/(2\omega_L)$ (4.2절), 밸리 위상 변화는 $\eta_v=\hbar\lvert\dot\phi_v\rvert/(2E_{\mathrm{VS}})$ (9.4절). |
 | $\Delta_*,\ \dot\Delta_*,\ \alpha$ | 복소 궤적의 최소 간격 순간 $t_*$에서 평가한 결합과 변화율(아래첨자 $*$, 켤레는 위첨자 $*$). 스윕률 $\alpha=\dot\delta_{\mathrm{eff}}$. 밸리만 있는 10장의 복소 궤적을 국소 선형화하면 $\lvert\alpha\rvert=2\lvert\dot\Delta_*\rvert$ (10.3절). |
 | $E_Z$ | 양의 제만 간격. 11–14장의 곱기저에서는 스핀 에너지 $\pm E_Z/2$를 사용한다. 스칼라 $g$ 모형에서 $E_Z=\lvert g\rvert\mu_B\lvert\mathbf B\rvert$. |
 | $\delta,\ \delta_{\mathrm{eff}}$ | $\delta=E_Z-E_{\mathrm{VS}}$는 결합 전 두 간격의 차다. 대각 보정이 추가되면 실제 축소 블록의 두 대각 원소 차이를 $\delta_{\mathrm{eff}}$로 읽는다. |
@@ -52,7 +62,7 @@ footer: "실리콘 양자점과 스핀 큐비트  /  부록 B"
 | $\langle g\mid\xi\mid e\rangle$ | 계면·궤도 혼합이 만드는 밸리 간 위치 행렬원소(길이 단위; $-e$를 곱하면 밸리 간 쌍극자 모멘트, 11.3절). |
 | $M,\ 2\lvert M\rvert$ | $M=\langle A\mid H_{\mathrm{sv}}^{\mathrm{proj}}\mid B\rangle$, $A=\lvert\uparrow,g\rangle$, $B=\lvert\downarrow,e\rangle$. $\delta_{\mathrm{eff}}=0$에서 공명쌍의 간격은 $2\lvert M\rvert$다. |
 | $\kappa$ | 11.5절·14장의 $\sigma_z\otimes\tau_z^{\mathrm{eig}}$ 계수. 같은 밸리 안의 제만 간격에 $\pm2\kappa$를 더한다($A,B$는 둘 다 $-\kappa$ 이동). |
-| $J,\ Jv,\ w^\mathsf T J,\ \mathcal L(A,D)$ | 부록 A의 야코비안, 정방향 JVP, 역방향 VJP, 그리고 행렬 지수의 프레셰 도함수 $\int_0^1 e^{(1-s)A}De^{sA}\,ds$. |
+| $J$ (교환) / $J,\ Jv,\ w^\mathsf T J,\ \mathcal L(A,D)$ | 2–3장·5장에서는 두 전자 단일항–삼중항 교환 간격 $J=E_T-E_S$ ($H_J=\frac{J}{4}\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2$, 3.3절). 부록 A에서는 야코비안 $J$, JVP, VJP, 행렬 지수의 프레셰 도함수 $\int_0^1 e^{(1-s)A}De^{sA}\,ds$. |
 
 고정 bare-valley 기저에서 $H_v=\operatorname{Re}\Delta_{\mathrm{int}}\,\tau_x-\operatorname{Im}\Delta_{\mathrm{int}}\,\tau_y$다. $\tau_y$의 윗줄 오른쪽 원소가 $-i$이므로 허수부 앞의 마이너스가 $\Delta_{\mathrm{int}}$를 복원한다. 이 기저에서는 $\tau_z$가 $+z$와 $-z$를 구별한다. 순간 기저에서는 $\tau_z^{\mathrm{eig}}=\lvert e\rangle\langle e\rvert-\lvert g\rangle\langle g\rvert$가 들뜬 상태와 바닥 상태를 구별하며, 두 연산자는 같은 기저에서 일반적으로 서로 다른 행렬이다.
 

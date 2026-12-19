@@ -6,7 +6,7 @@ footer: "Silicon Quantum Dot Spin Qubits / Appendix B"
 
 # Appendix B. Notation, Bases, and Units
 
-Before comparing a paper with a simulation, check basis order, matrix-element placement, signs, and units. Here are the conventions for Chapters 7–14 and Appendix A. At the end we compute the same probability in three bases and verify a four-level partial trace.
+Before comparing a paper with a simulation, check basis order, matrix-element placement, signs, and units. Here are the conventions for Chapters 1–5, 7–14, and Appendix A. At the end we compute the same probability in three bases and verify a four-level partial trace.
 
 ## B.1 Coordinates and bases {#sec-b-bases}
 
@@ -17,10 +17,20 @@ Before comparing a paper with a simulation, check basis order, matrix-element pl
 | $\xi = x - X$ | Lateral electron position relative to the dot center $X$. | Chapter 11 |
 | $\lvert+z\rangle,\lvert-z\rangle$ | Fixed bare-valley labels near $\pm k_0$ along the growth axis. | Chapters 7–10 and 14 |
 | $\lvert e(X)\rangle,\lvert g(X)\rangle$ | Excited and ground valley eigenstates at $X$, with columns ordered $(e,g)$. | Chapters 9 and 11–14 |
-| $\lvert\uparrow\rangle,\lvert\downarrow\rangle$ | Spin states on the specified axis. For the resonant pair, $\uparrow$ is the higher spin energy ($+E_Z/2$). | Chapters 11–14 |
+| $\lvert\uparrow\rangle,\lvert\downarrow\rangle$ | Spin states on the specified axis. For $g>0$ silicon, $\uparrow$ is the higher spin energy ($+E_Z/2$) and $\downarrow$ is the ground state ($-E_Z/2$). | Chapters 1–5 and 11–14 |
+| $\lvert 0\rangle,\lvert 1\rangle$ | Logical qubit labels in Part I circuits: $\lvert 0\rangle\equiv\lvert\downarrow\rangle$ (ground) and $\lvert 1\rangle\equiv\lvert\uparrow\rangle$ (excited). | Chapters 1–5 |
 | $\mathcal P,\ \mathcal Q$ | The low-energy subspace ($\dim\mathcal P=4$) and its orthogonal complement, with projectors $P,Q$ and $P+Q=I$. | Chapter 11 |
 
 **Spin and growth axes.** The label $\pm z$ in a valley ket belongs to the crystal. The Zeeman term sets the local spin axis. For scalar $g$, the axis can turn as $\mathbf B(X)$ turns. Chapter 14 fixes the spin axis, so its moving basis changes only the valley coordinates.
+
+**Zeeman sign and logical-qubit mapping.** Because an electron carries negative charge ($-e$), its spin magnetic moment $\boldsymbol\mu_s$ is antiparallel to its spin angular momentum. Taking the local magnetic field $\mathbf B$ as the $+z$ quantization axis gives $H_Z = -\boldsymbol\mu_s\cdot\mathbf B = +\frac{1}{2}g\mu_B B_0\,\sigma_z = +\frac{E_Z}{2}\,\sigma_z$. For silicon electrons ($g\simeq +2>0$), $\lvert\downarrow\rangle$ ($\sigma_z=-1$) is the ground state and $\lvert\uparrow\rangle$ ($\sigma_z=+1$) is the excited state, whereas in GaAs ($g\simeq -0.44<0$) the energy ordering is reversed. Throughout these notes, all matrices and Pauli operators ($\sigma_i$) keep the physical spin eigenbasis order $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$ so that $H_Z=+(E_Z/2)\sigma_z$ and $\dot{\mathbf r}=\boldsymbol\omega_L\times\mathbf r$ ($\boldsymbol\omega_L=\frac{g\mu_B}{\hbar}\mathbf B$) hold uniformly; in Part I circuit notation, the ground state is written $\lvert 0\rangle\equiv\lvert\downarrow\rangle$ and the excited state $\lvert 1\rangle\equiv\lvert\uparrow\rangle$. Pauli operators are distinguished as $\sigma_i$ (spin), $\tau_i^{\mathrm{ch}}$ (left/right charge), $\tau_i^{\mathrm S}$ (singlet charge block), and $\tau_i$ (valley).
+
+| Convention | Matrix basis order | Zeeman Hamiltonian ($g>0$ Si) | Logical mapping | Literature check |
+|:---|:---|:---|:---|:---|
+| **Standard in these notes** | $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$ | $H_Z=+\frac{E_Z}{2}\sigma_z$ ($\lvert\downarrow\rangle$ ground) | $\lvert 0\rangle=\lvert\downarrow\rangle,\;\lvert 1\rangle=\lvert\uparrow\rangle$ | Single-qubit CZ fix for $U_{ZZ}(\pi)$ is $R_z(+\pi/2)$ |
+| **Ground-first matrix convention** | $(\lvert 0\rangle,\lvert 1\rangle)=(\lvert\downarrow\rangle,\lvert\uparrow\rangle)$ | $H_Z=-\frac{E_Z}{2}Z$ | $\lvert 0\rangle=(1,0)^{\mathsf T}$ | Flips $Z$-rotation and CZ phase-correction signs |
+| **GaAs literature ($g<0$)** | $(\lvert\uparrow\rangle,\lvert\downarrow\rangle)$ | $\lvert\uparrow\rangle$ is the ground state | Check each paper | Ground/excited spin labels reversed relative to Si |
+
 
 **Four-component order.** Spin is the outer index and valley the inner index in $\text{spin}\otimes\text{valley}$. NumPy starts at zero. To make valley the outer index, apply $(0,2,1,3)$ to either order below.
 
@@ -44,7 +54,7 @@ Put the two valley eigenvectors in the columns of $U_v=(\lvert e\rangle,\lvert g
 | $\mathbf h_v$ | Effective field $(\operatorname{Re}\Delta_{\mathrm{int}},\, -\operatorname{Im}\Delta_{\mathrm{int}},\, 0)$. Its equatorial azimuth is $-\phi_v$. The ground state $\lvert g\rangle$ points opposite ($\pi-\phi_v$) (Section 8.5). |
 | $\sigma_\Delta,\ a_x, a_y$ | Variance parameter for $\Delta_R, \Delta_I$ ($\operatorname{Var}=\sigma_\Delta^2/2$) and spatial correlation lengths in Section 8.2. Section 13.5 also uses $a_x,a_y$ for envelope widths. |
 | $E_{\mathrm{VS}}$ | $2\lvert\Delta_{\mathrm{int}}\rvert$ when the two diagonal terms have only a common shift. |
-| $\eta_v$ | Local adiabaticity ratio $\hbar\lvert\dot\phi_v\rvert/(2E_{\mathrm{VS}})$ (Section 9.4). |
+| $\eta,\ \eta_v$ | Local adiabaticity ratios: $\eta=\lvert\dot{\hat{\mathbf n}}\rvert/(2\omega_L)$ for spin-axis rotation (Section 4.2) and $\eta_v=\hbar\lvert\dot\phi_v\rvert/(2E_{\mathrm{VS}})$ for valley-phase rotation (Section 9.4). |
 | $\Delta_*,\ \dot\Delta_*,\ \alpha$ | Coupling and derivative at minimum-gap time $t_*$. The subscript $*$ labels the time; superscript $*$ means conjugate. Sweep rate $\alpha=\dot\delta_{\mathrm{eff}}$ is $\lvert\alpha\rvert=2\lvert\dot\Delta_*\rvert$ for the local valley linearization in Section 10.3. |
 | $E_Z$ | Positive Zeeman splitting, with spin energies $\pm E_Z/2$. For scalar $g$, $E_Z=\lvert g\rvert\mu_B\lvert\mathbf B\rvert$. |
 | $\delta,\ \delta_{\mathrm{eff}}$ | Bare difference $\delta=E_Z-E_{\mathrm{VS}}$ and corrected difference $\delta_{\mathrm{eff}}$ between the reduced block's diagonal entries. |
@@ -52,7 +62,7 @@ Put the two valley eigenvectors in the columns of $U_v=(\lvert e\rangle,\lvert g
 | $\langle g\mid\xi\mid e\rangle$ | Intervalley position element from interface and orbital mixing. Multiply by $-e$ for the dipole moment (Section 11.3). |
 | $M,\ 2\lvert M\rvert$ | $M=\langle A\mid H_{\mathrm{sv}}^{\mathrm{proj}}\mid B\rangle$ with $A=\lvert\uparrow,g\rangle$ and $B=\lvert\downarrow,e\rangle$. At $\delta_{\mathrm{eff}}=0$ the gap is $2\lvert M\rvert$. |
 | $\kappa$ | Coefficient of $\sigma_z\otimes\tau_z^{\mathrm{eig}}$ in Section 11.5 and Chapter 14. The two valley-resolved Zeeman splittings shift by $\pm2\kappa$. Both $A,B$ shift by $-\kappa$. |
-| $J,\ Jv,\ w^\mathsf T J,\ \mathcal L(A,D)$ | The Jacobian, its forward and reverse products, and the exponential's Fréchet derivative $\int_0^1 e^{(1-s)A}De^{sA}\,ds$ (Appendix A). |
+| $J$ (exchange) / $J,\ Jv,\ w^\mathsf T J,\ \mathcal L(A,D)$ | In Chapters 2–3 and 5, two-electron singlet–triplet exchange splitting $J=E_T-E_S$ ($H_J=\frac{J}{4}\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2$, Section 3.3). In Appendix A, the Jacobian $J$, its JVP/VJP products, and the exponential Fréchet derivative $\int_0^1 e^{(1-s)A}De^{sA}\,ds$. |
 
 In the fixed basis, $H_v=\operatorname{Re}\Delta_{\mathrm{int}}\,\tau_x-\operatorname{Im}\Delta_{\mathrm{int}}\,\tau_y$. The upper-right entry of $\tau_y$ is $-i$, so the minus sign recovers $\Delta_{\mathrm{int}}$. Here $\tau_z$ distinguishes $+z$ and $-z$. In the eigenbasis $\tau_z^{\mathrm{eig}}=\lvert e\rangle\langle e\rvert-\lvert g\rangle\langle g\rvert$ distinguishes the levels. These two operators are generally different when expressed in one basis.
 
