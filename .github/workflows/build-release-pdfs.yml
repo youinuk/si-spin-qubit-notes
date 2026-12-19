@@ -1,0 +1,136 @@
+name: Build and Release PDFs
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "개별 KO 빌드 대상: 'part1'(존재하는 1–6장+부록B 자동), 'all'(전체 장+부록), '06' 등 직접 지정, 또는 'none'"
+        required: true
+        default: "part1"
+        type: string
+      build_books:
+        description: "합본 PDF 빌드 대상"
+        required: true
+        default: "ko"
+        type: choice
+        options:
+          - ko
+          - both
+          - en
+          - none
+      ko_book_chapters:
+        description: "한국어 합본 포함 장: 'all'(존재하는 전체 장), 'part1'(존재하는 1–6장), 'part23'(7–14장), 또는 '01-05' 등"
+        required: true
+        default: "all"
+        type: string
+      no_appendices:
+        description: "합본에서 부록 A·B 제외 (1부 단독 합본 시 체크)"
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: "첨부할 Release 태그 (비워 두면 Artifact 미리보기만 생성)"
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: "새 Release 생성 시 Pre-release로 표시 (예: part1-draft)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Pandoc, XeLaTeX, and required fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc \
+            texlive-xetex \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            lmodern \
+            fonts-noto-cjk \
+            fonts-dejavu-core
+          fc-cache -fv
+          pandoc --version | head -n 2
+          xelatex --version | head -n 2
+
+      - name: Build individual Korean chapter/appendix PDFs
+        if: ${{ inputs.targets != 'none' }}
+        env:
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          if [ "$TARGETS" = "all" ]; then
+            bash scripts/build-pdf.sh
+            bash scripts/build-pdf.sh A B
+          elif [ "$TARGETS" = "part1" ]; then
+            bash scripts/build-pdf.sh part1 B
+          else
+            read -r -a TARGET_ARR <<< "$TARGETS"
+            bash scripts/build-pdf.sh "${TARGET_ARR[@]}"
+          fi
+
+      - name: Build collected book PDFs
+        if: ${{ inputs.build_books != 'none' }}
+        env:
+          BUILD_BOOKS: ${{ inputs.build_books }}
+          KO_CHAPTERS: ${{ inputs.ko_book_chapters }}
+          NO_APPENDICES: ${{ inputs.no_appendices }}
+        run: |
+          BOOK_ARGS=()
+          if [ "$NO_APPENDICES" = "true" ]; then
+            BOOK_ARGS+=(--no-appendices)
+          fi
+          if [ "$BUILD_BOOKS" = "ko" ] || [ "$BUILD_BOOKS" = "both" ]; then
+            python3 scripts/build-book.py --lang ko --chapters "$KO_CHAPTERS" "${BOOK_ARGS[@]}"
+          fi
+          if [ "$BUILD_BOOKS" = "en" ] || [ "$BUILD_BOOKS" = "both" ]; then
+            python3 scripts/build-book.py --lang en "${BOOK_ARGS[@]}"
+          fi
+
+      - name: Collect built PDFs into dist/
+        run: |
+          mkdir -p dist
+          find build -type f -name '*.pdf' -exec cp {} dist/ \;
+          ls -lh dist/
+          test "$(find dist -type f -name '*.pdf' | wc -l)" -gt 0
+
+      - name: Upload PDFs as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-pdfs
+          path: dist/*.pdf
+          retention-days: 30
+
+      - name: Create or update GitHub Release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          IS_PRE: ${{ inputs.prerelease }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Updating existing release: $TAG"
+            gh release upload "$TAG" dist/*.pdf --clobber
+          else
+            echo "Creating new release: $TAG"
+            EXTRA_ARGS=()
+            if [ "$IS_PRE" = "true" ]; then
+              EXTRA_ARGS+=(--prerelease)
+            fi
+            gh release create "$TAG" dist/*.pdf \
+              --target "$GITHUB_REF_NAME" \
+              --title "$TAG" \
+              --notes "Automated PDF build from commit ${GITHUB_SHA::7}." \
+              "${EXTRA_ARGS[@]}"
+          fi
