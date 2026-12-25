@@ -1,0 +1,34 @@
+name: Chapter 6 draft verification
+on:
+  push:
+    branches: ['draft/chapter-06-ko']
+    paths: ['chapters/06/chapter06.ko.md', 'chapters/06/draw_figures.py']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-matplotlib pandoc texlive-xetex texlive-latex-extra texlive-latex-recommended texlive-fonts-recommended lmodern fonts-noto-cjk fonts-dejavu-core
+      - name: Regenerate figures and verify PDF
+        run: |
+          /usr/bin/python3 chapters/06/draw_figures.py
+          bash scripts/build-pdf.sh 06
+          python3 scripts/build-book.py --lang ko --chapters 01-06 --no-appendices
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part1-ko-review
+          path: build/**/*.pdf
+      - name: Commit generated figures on draft branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chapters/06/figures/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Chapter 6: regenerate verified draft figures"
+            git push origin HEAD:refs/heads/draft/chapter-06-ko
+          fi
